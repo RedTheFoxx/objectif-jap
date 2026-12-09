@@ -56,4 +56,10 @@ for line in lines:
         body.append('<p class="list-line">• ' + inline(line[2:]) + "</p>")
     elif line.strip():
         body.append("<p>" + inline(line.lstrip("> ")) + "</p>")
-(root / "docs/reference.html").write_text('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Référentiel · Objectif Jap</title><link rel="stylesheet" href="style.css"><body class="reference"><main><a href="./#programme">‹ Programme</a>' + "\n".join(body) + '</main></body></html>')
+reference_shell = """<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#101012">
+<title>Référentiel · Objectif Jap</title><script src="theme.js"></script><link rel="stylesheet" href="style.css"></head>
+<body class="reference"><main><header class="refbar"><a class="btn" href="./#programme">‹ Programme</a>
+<button type="button" class="iconbtn theme-toggle" data-theme-toggle aria-label="Activer le thème clair"></button></header>"""
+(root / "docs/reference.html").write_text(reference_shell + "\n".join(body) + '</main></body></html>')

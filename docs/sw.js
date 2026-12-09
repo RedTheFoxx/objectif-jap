@@ -1,13 +1,15 @@
-const cacheName = 'objectif-jap-shell-v2';
+const cacheName = 'objectif-jap-shell-v3';
 const files = [
-  './', './index.html', './style.css', './app.js', './data.js', './model.js', './kana.js', './icons.js',
+  './', './index.html', './style.css', './theme.js', './app.js', './data.js', './model.js', './kana.js', './icons.js',
   './reference.html', './manifest.webmanifest', './assets/icon-192.png', './assets/icon-512.png',
   './assets/fuji.webp'
 ];
 self.addEventListener(
     'install',
     event => event.waitUntil(
-        caches.open(cacheName).then(cache => cache.addAll(files)).then(() => self.skipWaiting())));
+        caches.open(cacheName)
+            .then(cache => cache.addAll(files.map(path => new Request(path, {cache: 'reload'}))))
+            .then(() => self.skipWaiting())));
 self.addEventListener(
     'activate',
     event => event.waitUntil(

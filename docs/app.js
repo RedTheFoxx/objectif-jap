@@ -36,9 +36,9 @@ let w = Math.min(current, lastWeek(state)), view, tab = 'objectifs', programFilt
     programMode = 'semaines', deck = 'hiragana', group = 'Base', session = null;
 const navLink = id => '<a href="#' + id + '" data-nav="' + id + '">' + icon(views[id][1]) + '<span>' +
     views[id][0] + '</span></a>';
-$('#nav').innerHTML = '<div class="navlabel">MON PARCOURS</div>' +
+$('#nav').innerHTML = '<div class="navlabel">Mon parcours</div>' +
     ['semaine', 'programme', 'jalons'].map(navLink).join('') +
-    '<div class="navlabel second">OUTILS D’ÉTUDE</div>' + ['cartes', 'notes'].map(navLink).join('');
+    '<div class="navlabel second">Outils d’étude</div>' + ['cartes', 'notes'].map(navLink).join('');
 $('#menu').innerHTML = icon('menu');
 $('#today').innerHTML =
     icon('calendar', 16) + fmt(today, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
@@ -113,7 +113,7 @@ function examCard(e) {
   if (!e)
     return '<article class="panel sidecard"><h2>Échéances</h2><p>Aucune prochaine échéance.</p></article>';
   return '<article class="panel sidecard"><div class="cardlabel">' + icon('flag', 17) +
-      ' PROCHAINE ÉCHÉANCE</div><div class="eventsummary"><div class="dateblock"><b>' +
+      ' Prochaine échéance</div><div class="eventsummary"><div class="dateblock"><b>' +
       fmt(e.date, {day: '2-digit'}) + '</b><span>' + fmt(e.date, {month: 'short'}).replace('.', '') +
       '</span></div><div><h3>' + e.title + '</h3><p>' + (e.exact ? 'Dimanche à 10 h' : range(e.w, false)) +
       '</p></div></div><a class="textlink" href="#jalons">Voir les échéances ' + icon('right', 15) +
@@ -124,9 +124,8 @@ function dashboard() {
         annual = weeks.filter((_, i) => doneWeek(state, i + 1)).length;
   const event = milestones(state).find(e => !e.done && e.end >= today);
   return '<div class="sectionheading"><h1>Tableau de bord</h1>' + selector() +
-      '</div><section class="hero"><div class="hero-content"><div class="hero-kicker"><span></span> SUIVI HEBDOMADAIRE</div><h2>Semaine ' +
-      pad(w) + '</h2><p>' + icon('calendar') + range(w) + '</p><div class="pill">' + phase(w) +
-      '</div></div></section>' +
+      '</div><section class="hero"><div class="hero-content"><div class="pill">' + phase(w) + '</div><h2>Semaine ' +
+      pad(w) + '</h2><p>' + icon('calendar') + range(w) + '</p></div></section>' +
       '<div class="metrics"><article><div class="metriclabel">' + icon('goal') +
       'Objectifs validés</div><div class="value">' + count + ' <small>/ ' + list.length +
       '</small></div><div class="meter"><i style="width:' + (list.length ? count / list.length * 100 : 0) +
@@ -145,7 +144,7 @@ function dashboard() {
                               noteBox()) +
       '</div></section><div class="asidecards">' + examCard(event) +
       '<article class="flashpromo"><div class="cardlabel">' + icon('cards', 17) +
-      ' RÉVISION</div><div class="cardart" aria-hidden="true"><i>ア</i><b>あ</b></div><h2>Flashcards kana</h2><p>Hiragana & katakana</p><a class="lightbtn" href="#cartes">Réviser les kana ' +
+      ' Révision</div><div class="cardart" aria-hidden="true"><i>ア</i><b>あ</b></div><h2>Flashcards kana</h2><p>Hiragana & katakana</p><a class="btn primary" href="#cartes">Réviser les kana ' +
       icon('right', 15) + '</a></article></div></div>';
 }
 function programme() {
@@ -233,7 +232,7 @@ function cardsPage() {
     const c = session.cards[session.index];
     if (!c)
       return heading('Flashcards') +
-          '<section class="panel practice"><div class="cardlabel">BILAN DE RÉVISION</div><h2>Série terminée</h2><p>' +
+          '<section class="panel practice"><div class="cardlabel">BILAN DE Révision</div><h2>Série terminée</h2><p>' +
           session.correct + ' / ' + session.cards.length + ' cartes reconnues.</p><div class="actions">' +
           (session.missed.length ?
                button('retry', 'Reprendre les ' + session.missed.length + ' cartes à revoir', 'btn primary') :
