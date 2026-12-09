@@ -35,3 +35,16 @@ export function shuffle(list) {
   }
   return copy;
 }
+
+export function studyCards(deck, group, reverse = false) {
+  const cards = decks[deck].filter(card => group === 'Toutes' || card.group === group);
+  if (!reverse) return cards;
+
+  // Standard rōmaji can represent more than one kana (e.g. ji → じ or ぢ).
+  const byReading = new Map();
+  for (const card of cards) {
+    const previous = byReading.get(card.r);
+    byReading.set(card.r, previous ? {...card, char: previous.char + '・' + card.char} : card);
+  }
+  return [...byReading.values()];
+}

@@ -1,10 +1,10 @@
 import {months, weeks} from './data.js';
 import {icon} from './icons.js';
-import {decks, shuffle} from './kana.js';
+import {decks, shuffle, studyCards} from './kana.js';
 import {current, dateAt, doneWeek, due, fixed, fmt, items, lastWeek, milestones, pad, phase, planMove, range, rhythm, taskText, today, weekItems} from './model.js';
 
 const $ = s => document.querySelector(s), key = 'objectif-jap-v1';
-const empty = () => ({done: {}, moves: {}, notes: {}, known: {}});
+const empty = () => ({done: {}, moves: {}, notes: {}, known: {}, knownReverse: {}});
 const esc = v => String(v ?? '').replace(
     /[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;'}[c]));
 let state = empty(), storageOK = true;
@@ -20,8 +20,7 @@ function save() {
     return true;
   } catch {
     storageOK = false;
-    alert(
-        'Le navigateur ne peut pas enregistrer ton suivi. Exporte une copie depuis le carnet de notes avant de fermer.');
+    toast('Sauvegarde locale impossible. Tu peux exporter ton suivi depuis le carnet de notes.');
     return false;
   }
 }
@@ -33,7 +32,7 @@ const views = {
   notes: ['Carnet de notes', 'notes']
 };
 let w = Math.min(current, lastWeek(state)), view, tab = 'objectifs', programFilter = 'Tous',
-    programMode = 'semaines', deck = 'hiragana', group = 'Base', session = null;
+    programMode = 'semaines', deck = 'hiragana', group = 'Base', reverse = false, session = null;
 const navLink = id => '<a href="#' + id + '" data-nav="' + id + '">' + icon(views[id][1]) + '<span>' +
     views[id][0] + '</span></a>';
 $('#nav').innerHTML = '<div class="navlabel">Mon parcours</div>' +
@@ -219,35 +218,45 @@ function notesPage() {
       '</div>' + noteBox() + '</section>' +
       '<section class="panel notebook"><h2>Mes notes</h2>' +
       '<div id="notelist">' + noteLinks() + '</div>' +
-      '</section><section class="panel notebook"><h2>Sauvegarde du suivi</h2><p>Les notes, validations, reports et révisions sont conservés dans ce navigateur. Un fichier de sauvegarde permet de les transférer sur un autre appareil.</p><div class="toolrow">' +
+      '</section><section class="panel notebook"><h2>Sauvegarde du suivi</h2><p>Les notes, cases cochées, reports et résultats des flashcards sont enregistrés automatiquement dans ce navigateur, même hors connexion. Pour les transférer sur un autre appareil, exporte puis importe un fichier de sauvegarde.</p>' +
+      (storageOK ? '' : '<p role="status">Le stockage local est indisponible. Exporte ton suivi avant de fermer l’application.</p>') +
+      '<div class="toolrow">' +
       button('export', 'Exporter le suivi') +
       '<label class="btn file">Importer une sauvegarde<input id="restore" type="file" accept=".json,application/json"></label></div></section>';
 }
 function cardsPage() {
   const opts = ['Base', 'Variantes', 'Combinaisons', 'Toutes'],
-        full = decks[deck].filter(c => group === 'Toutes' || group === c.group);
-  const known = full.filter(c => state.known[c.char]).length,
+        full = studyCards(deck, group, reverse);
+  const progress = reverse ? state.knownReverse : state.known;
+  const known = full.filter(c => progress[c.char]).length,
         name = deck === 'hiragana' ? 'Hiragana' : 'Katakana';
+  const resultLabel = reverse ? ' cartes retrouvées' : ' cartes reconnues';
   if (session) {
     const c = session.cards[session.index];
     if (!c)
       return heading('Flashcards') +
-          '<section class="panel practice"><div class="cardlabel">BILAN DE Révision</div><h2>Série terminée</h2><p>' +
-          session.correct + ' / ' + session.cards.length + ' cartes reconnues.</p><div class="actions">' +
+          '<section class="panel practice"><div class="cardlabel">Bilan de révision</div><h2>Série terminée</h2><p>' +
+          session.correct + ' / ' + session.cards.length + resultLabel + '.</p><div class="actions">' +
           (session.missed.length ?
-               button('retry', 'Reprendre les ' + session.missed.length + ' cartes à revoir', 'btn primary') :
+               button('retry', 'Reprendre les cartes à revoir', 'btn primary') :
                '') +
           button('end', 'Choisir une série') + '</div></section>';
+    const prompt = reverse ? '<strong class="romaji">' + c.r + '</strong>' :
+                             '<strong lang="ja">' + c.char + '</strong>';
+    const answer = reverse ? '<b lang="ja">' + c.char + '</b>' : '<b>' + c.r + '</b>';
+    const hint = c.char.includes('・') ? 'Retrouve les deux écritures possibles.' : 'Retrouve le kana de tête.';
     return heading('Flashcards') + '<section class="panel practice"><div class="toolrow"><b>' + name + ' · ' +
         group + '</b>' + button('end', 'Quitter la série', 'textlink') + '</div><small>Carte ' +
         (session.index + 1) + ' sur ' + session.cards.length +
-        '</small><div class="kanacard"><strong lang="ja">' + c.char + '</strong>' +
-        (session.flipped ? '<b>' + c.r + '</b>' : '') + '</div><div class="actions">' +
-        (session.flipped ? button('review', 'À revoir') + button('known', 'Reconnu', 'btn primary') :
-                           button('flip', 'Afficher la lecture', 'btn primary')) +
+        '</small><div class="kanacard" aria-live="polite">' + prompt +
+        (session.flipped ? answer : reverse ? '<small>' + hint + '</small>' : '') +
+        '</div><div class="actions">' +
+        (session.flipped ?
+             button('review', 'À revoir') + button('known', reverse ? 'Retrouvé' : 'Reconnu', 'btn primary') :
+             button('flip', reverse ? 'Révéler la réponse' : 'Afficher la lecture', 'btn primary')) +
         '</div></section>';
   }
-  return heading('Flashcards', 'Entraîne-toi à reconnaître les kana dans un ordre aléatoire.') +
+  return heading('Flashcards', 'Révise la lecture des kana ou retrouve-les de tête à partir du rōmaji.') +
       '<section class="panel practice"><div class="seg">' +
       [
         'hiragana', 'katakana'
@@ -256,7 +265,10 @@ function cardsPage() {
       '</div><div class="deckglyph" lang="ja">' + (deck === 'hiragana' ? 'あ' : 'ア') + '</div><h2>' + name +
       '</h2><label class="filter centered">Jeu de cartes <select id="group">' +
       opts.map(o => '<option ' + (o === group ? 'selected' : '') + '>' + o + '</option>').join('') +
-      '</select></label><p>' + known + ' / ' + full.length + ' cartes reconnues</p>' +
+      '</select></label><label class="filter centered">Sens de révision <select id="direction">' +
+      '<option value="forward"' + (reverse ? '' : ' selected') + '>Kana → rōmaji</option>' +
+      '<option value="reverse"' + (reverse ? ' selected' : '') + '>Rōmaji → kana</option>' +
+      '</select></label><p>' + known + ' / ' + full.length + resultLabel + '</p>' +
       button('start', 'Commencer la révision', 'btn primary') + '</section>';
 }
 function render() {
@@ -313,10 +325,10 @@ function report(id) {
     e.preventDefault();
     const n = +$('#target').value;
     Object.assign(state.moves, Object.fromEntries(changes()));
-    save();
+    const saved = save();
     $('#dialog').close();
     render();
-    toast('Report enregistré pour la semaine ' + pad(n));
+    if (saved) toast('Report enregistré pour la semaine ' + pad(n));
   };
 }
 const journal =
@@ -364,9 +376,9 @@ document.addEventListener('click', e => {
     pendingRestore = null;
     w = Math.min(w, lastWeek(state));
     session = null;
-    save();
+    const saved = save();
     $('#dialog').close();
-    toast('Suivi importé');
+    if (saved) toast('Suivi importé');
   }
   if (act === 'tab') tab = arg;
   if (act === 'pm') programMode = arg;
@@ -378,13 +390,14 @@ document.addEventListener('click', e => {
     return;
   }
   if (act === 'deck') deck = arg;
-  if (act === 'start') newSession(decks[deck].filter(c => group === 'Toutes' || group === c.group));
+  if (act === 'start') newSession(studyCards(deck, group, reverse));
   if (act === 'end') session = null;
   if (act === 'retry') newSession(session.missed);
   if (act === 'flip') session.flipped = true;
   if (act === 'known' || act === 'review') {
     const c = session.cards[session.index];
-    state.known[c.char] = act === 'known';
+    const progress = reverse ? state.knownReverse : state.known;
+    progress[c.char] = act === 'known';
     if (act === 'known')
       session.correct++;
     else
@@ -399,8 +412,11 @@ let pendingRestore;
 function validateBackup(data) {
   if (data.version !== 1) throw Error();
   const result = empty(), ids = new Set(items.map(t => t.id)),
-        chars = new Set(Object.values(decks).flat().map(c => c.char));
+        chars = new Set(Object.values(decks).flat().map(c => c.char)),
+        reverseChars = new Set(Object.keys(decks).flatMap(deck => studyCards(deck, 'Toutes', true).map(c => c.char)));
   for (const field of Object.keys(result)) {
+    // Older backups only contain scores for the original direction.
+    if (field === 'knownReverse' && !Object.hasOwn(data, field)) continue;
     const obj = data[field];
     if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw Error();
     for (const [k, v] of Object.entries(obj)) {
@@ -408,6 +424,7 @@ function validateBackup(data) {
       const valid = field === 'done' ? ids.has(k) && typeof v === 'boolean' :
           field === 'moves' ? task && k !== fixed && Number.isInteger(v) && v >= task.w && v <= 10000 :
           field === 'known' ? chars.has(k) && typeof v === 'boolean' :
+          field === 'knownReverse' ? reverseChars.has(k) && typeof v === 'boolean' :
                               /^[1-9]\d{0,3}$/.test(k) && typeof v === 'string';
       if (!valid) throw Error();
       result[field][k] = v;
@@ -435,6 +452,11 @@ document.addEventListener('change', async e => {
   if (el.id === 'group') {
     group = el.value;
     render();
+  }
+  if (el.id === 'direction') {
+    reverse = el.value === 'reverse';
+    render();
+    $('#direction').focus({preventScroll: true});
   }
   if (el.id === 'restore' && el.files[0]) {
     try {

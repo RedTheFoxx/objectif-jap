@@ -4,7 +4,9 @@
 
 Le tableau de bord ouvre la semaine en cours (heure de Paris). Chaque objectif peut être coché et reporté par semaine, seul ou avec les objectifs encore ouverts à partir de la semaine affichée. L’examen des kana du 13 décembre 2026 conserve son rendez-vous fixe. La validation annuelle compte les semaines du programme dont tous les objectifs d’origine ont été validés, même après un report.
 
-Le programme inclut les 58 semaines, les cibles mensuelles, les TD récurrents et le référentiel intégral. Les flashcards proposent les 46 kana de base de chaque syllabaire, leurs variantes et les combinaisons usuelles. Le carnet permet de prendre des notes par semaine et d’exporter ou importer son suivi en JSON. Les données personnelles restent dans le stockage local du navigateur.
+Le programme inclut les 58 semaines, les cibles mensuelles, les TD récurrents et le référentiel intégral. Les flashcards proposent les 46 kana de base de chaque syllabaire, leurs variantes et les combinaisons usuelles. Le sens « Rōmaji → kana » permet de retrouver les caractères de tête avant de révéler la réponse. Chaque sens a sa propre progression.
+
+Les notes, cases cochées, reports et résultats des flashcards sont sauvegardés automatiquement dans le navigateur, même hors connexion. Le carnet permet d’exporter ou d’importer son suivi en JSON pour le sauvegarder ou le transférer sur un autre appareil.
 
 ## Sur Android
 
