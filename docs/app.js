@@ -1,7 +1,7 @@
 import {months, topics, weeks} from './data.js';
 import {icon} from './icons.js';
 import {decks, shuffle, studyCards} from './kana.js';
-import {current, dateAt, doneWeek, due, fixed, fmt, items, lastWeek, milestones, pad, phase, planMove, range, rhythm, today, weekItems} from './model.js';
+import {current, dateAt, doneWeek, due, fixed, fmt, items, lastWeek, milestones, pad, phase, planMove, range, rhythm, today, weekEnd, weekItems} from './model.js';
 
 const $ = s => document.querySelector(s), key = 'objectif-jap-v1';
 const empty = () => ({done: {}, moves: {}, notes: {}, known: {}, knownReverse: {}});
@@ -50,20 +50,66 @@ function toast(msg) {
   clearTimeout(toast.timer);
   toast.timer = setTimeout(() => el.classList.remove('show'), 2400);
 }
-function selector(dates = false) {
+function weekNav(dates = false) {
   const title = dates ? `<span class="full-date">${range(w)}</span><span class="short-date">${range(w, true, 'short')}</span>` :
                         'Semaine ' + pad(w);
   return '<div class="weeknav">' + actionIcon('prev', 'left', 'Semaine précédente', w === 1) +
-      '<span class="weekchoice">' + title + icon('down', 16) +
-      '<select id="weekpick" aria-label="Choisir la semaine">' +
-      Array
-          .from(
-              {length: lastWeek(state)},
-              (_, i) => '<option value="' + (i + 1) + '" ' + (i + 1 === w ? 'selected' : '') + '>Semaine ' +
-                  pad(i + 1) + ' · ' + range(i + 1) + '</option>')
-          .join('') +
-      '</select></span>' + actionIcon('next', 'right', 'Semaine suivante', w === lastWeek(state)) +
+      '<span class="weekchoice">' + title + '</span>' +
+      actionIcon('next', 'right', 'Semaine suivante', w === lastWeek(state)) +
       (w !== current && current <= lastWeek(state) ? actionIcon('now', 'calendar', 'Revenir à cette semaine') : '') + '</div>';
+}
+
+function weekMark(n) {
+  const label = `Semaine ${pad(n)} · ${range(n, true, 'short')}${n === current ? ' · En cours' : ''}`;
+  return `<button type="button" class="week-mark${n === current ? ' today' : ''}" data-act="week:${n}"
+      aria-label="${label}" tabindex="${n === w ? 0 : -1}" ${n === w ? 'aria-current="true"' : ''}></button>`;
+}
+
+function timeline() {
+  const periods = [], last = lastWeek(state);
+  for (let n = 1; n <= last; n++) {
+    if (phase(n) !== periods.at(-1)?.name) periods.push({name: phase(n), start: n});
+    periods.at(-1).end = n;
+  }
+  return `<nav class="timeline" aria-label="Choisir la semaine">${periods.map(({name, start, end}) => {
+    const active = w >= start && w <= end, count = end - start + 1;
+    const span = 'S' + pad(start) + (count > 1 ? '–' + pad(end) : '');
+    const action = count === 1 ? 'week:' + start : 'period:' + start;
+    const shortName = name.replace('Semestre', 'Sem.').replace('Prolongation', 'Suite');
+    const position = active ? `--position:${(w - start + .5) / count * 100}%` : '';
+    // Long extensions remain selectable by month without crowding the track.
+    const marks = count <= 26 ? Array.from({length: count}, (_, i) => weekMark(start + i)).join('') : '';
+    return `<div class="period${active ? ' active' : ''}" style="flex-grow:${Math.min(count, 26)};${position}">
+      <button type="button" class="period-name" data-act="${action}" aria-description="${name} · ${span}"
+          ${count > 1 ? 'aria-haspopup="dialog"' : ''} ${active ? 'aria-current="true"' : ''}>
+        <span>${name}</span><span class="short-name">${shortName}</span> <small>${span}</small>
+      </button>
+      <div class="week-track">${marks}</div>
+    </div>`;
+  }).join(icon('right', 14))}</nav>`;
+}
+
+function choosePeriod(start) {
+  const name = phase(start), last = lastWeek(state);
+  let choices = '', month;
+  for (let n = start; n <= last && phase(n) === name; n++) {
+    const from = dateAt(n), to = weekEnd(n);
+    if (month !== from.getUTCMonth()) {
+      month = from.getUTCMonth();
+      choices += `<h3>${fmt(from, {month: 'long', year: 'numeric'})}</h3>`;
+    }
+    const end = month === to.getUTCMonth() ? to.getUTCDate() : fmt(to, {day: 'numeric', month: 'short'});
+    choices += `<button type="button" data-act="week:${n}" ${n === w ? 'aria-current="true"' : ''}
+        aria-description="Semaine ${pad(n)} · ${range(n)}">
+      S${pad(n)} <small>${from.getUTCDate()}–${end}</small></button>`;
+  }
+  modal(name, `<div class="week-grid">${choices}</div>`);
+  ($('.week-grid [aria-current]') || $('.week-grid button')).focus();
+}
+
+function focusWeek() {
+  const mark = $('.week-mark[aria-current]');
+  (mark?.offsetWidth ? mark : $('.period.active .period-name')).focus({preventScroll: true});
 }
 function changeWeek(n) {
   w = Math.min(Math.max(1, n), lastWeek(state));
@@ -140,11 +186,12 @@ function examCard(e) {
 function dashboard() {
   const list = weekItems(state, w);
   const event = milestones(state).find(e => !e.done && e.end >= today);
-  return `<section class="hero">
+  return `${timeline()}
+    <section class="hero">
       <div class="hero-content">
         <div class="eyebrow">${phase(w)} <span></span> Semaine ${pad(w)}</div>
         <h1>${esc(topic(w, list))}</h1>
-        ${selector(true)}
+        ${weekNav(true)}
       </div>
     </section>
     <div class="dashgrid">
@@ -264,8 +311,8 @@ function noteLinks() {
 }
 function notesPage() {
   return heading('Carnet de notes', 'Garde une trace de tes séances, de tes progrès et de tes corrections.') +
-      '<section class="panel notebook"><div class="toolrow"><h2>Journal hebdomadaire</h2>' + selector() +
-      '</div>' + noteBox() + '</section>' +
+      '<section class="panel notebook"><div class="toolrow"><h2>Journal hebdomadaire</h2>' + weekNav() +
+      '</div>' + timeline() + noteBox() + '</section>' +
       '<section class="panel notebook"><h2>Mes notes</h2>' +
       '<div id="notelist">' + noteLinks() + '</div>' +
       '</section><section class="panel notebook"><h2>Sauvegarde du suivi</h2><p>Les notes, cases cochées, reports et résultats des flashcards sont enregistrés automatiquement dans ce navigateur, même hors connexion. Pour les transférer sur un autre appareil, exporte puis importe un fichier de sauvegarde.</p>' +
@@ -394,6 +441,14 @@ const journal =
 function newSession(cards) {
   session = {cards: shuffle(cards), index: 0, correct: 0, flipped: false, missed: []};
 }
+document.addEventListener('keydown', e => {
+  if (!e.target.closest('.timeline') || e.altKey || e.ctrlKey || e.metaKey) return;
+  const target = {ArrowLeft: w - 1, ArrowRight: w + 1, Home: 1, End: lastWeek(state)}[e.key];
+  if (target === undefined) return;
+  e.preventDefault();
+  changeWeek(target);
+  focusWeek();
+});
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (!el) return;
@@ -402,8 +457,14 @@ document.addEventListener('click', e => {
     $('#dialog').close();
     return;
   }
-  if (act === 'now') {
-    changeWeek(current);
+  if (act === 'period') {
+    choosePeriod(+arg);
+    return;
+  }
+  if (act === 'week' || act === 'now') {
+    $('#dialog').close();
+    changeWeek(act === 'now' ? current : +arg);
+    focusWeek();
     return;
   }
   if (act === 'prev' || act === 'next') {
@@ -512,10 +573,6 @@ document.addEventListener('change', async e => {
     const input = document.querySelector('[data-task="' + el.dataset.task + '"]');
     input?.focus({preventScroll: true});
     return;
-  }
-  if (el.id === 'weekpick') {
-    changeWeek(+el.value);
-    $('#weekpick').focus({preventScroll: true});
   }
   if (el.id === 'month') {
     programMonth = +el.value;

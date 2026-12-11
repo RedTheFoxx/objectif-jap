@@ -1,6 +1,7 @@
 import {weeks} from './data.js';
 const DAY = 86400000, start = Date.UTC(2026, 10, 23);
 export const dateAt = (w, day = 0) => new Date(start + ((w - 1) * 7 + day) * DAY);
+export const weekEnd = w => dateAt(w, w === 58 ? 4 : 6);
 export const fmt = (d, options) => d.toLocaleDateString('fr-FR', {...options, timeZone: 'UTC'});
 export const today =
     new Date(new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Paris'}).format(new Date()) + 'T00:00:00Z');
@@ -12,7 +13,7 @@ export const phase = w => w <= 6 ? 'Pré-rentrée' :
                                    'Prolongation';
 export const pad = n => String(n).padStart(2, '0');
 export const range = (w, year = true, month = 'long') => {
-  const a = dateAt(w), b = dateAt(w, w === 58 ? 4 : 6);
+  const a = dateAt(w), b = weekEnd(w);
   const first = fmt(a, {day: 'numeric', ...(a.getUTCMonth() !== b.getUTCMonth() ? {month} : {})});
   return first + ' – ' + fmt(b, {day: 'numeric', month, ...(year ? {year: 'numeric'} : {})});
 };
@@ -66,7 +67,7 @@ export function milestones(s) {
           info,
           w: n,
           date: dateAt(n, exact ? 6 : 0),
-          end: dateAt(n, n === 58 ? 4 : 6),
+          end: weekEnd(n),
           exact,
           done: !!s.done[id]
         };

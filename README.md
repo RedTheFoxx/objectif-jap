@@ -4,6 +4,8 @@
 
 « Ma semaine » ouvre la semaine en cours (heure de Paris). Le titre indique le but de la semaine. Les onglets donnent accès aux objectifs, au planning et à la note hebdomadaire. Chaque objectif peut être coché et reporté par semaine, seul ou avec les objectifs encore ouverts à partir de la semaine affichée. L’examen des kana du 13 décembre 2026 conserve son rendez-vous fixe. La validation annuelle compte les semaines du programme dont tous les objectifs d’origine ont été validés, même après un report.
 
+Dans « Ma semaine » et « Notes », la frise suit la pré-rentrée, le premier semestre, la transition et le second semestre. Sélectionner une période pour choisir une semaine par mois. La transition ouvre directement la semaine 32. Sur ordinateur, chaque point de la frise ouvre la semaine correspondante. Les flèches gauche et droite du clavier permettent de parcourir la frise. Une prolongation apparaît en cas de report après la semaine 58.
+
 « Programme » regroupe les 58 semaines par mois de début. Les semaines de novembre et décembre 2026 forment la pré-rentrée. Chaque mois présente un objectif pratique et des cibles cumulées. Déplier une semaine pour consulter les consignes, puis « Travaux dirigés » pour les exercices récurrents. La vue annuelle permet de comparer les cibles et d’ouvrir directement la période choisie. Le référentiel complet reste consultable avec un sommaire.
 
 La navigation est en haut sur ordinateur et en bas sur mobile. Le thème sombre est activé par défaut. Le bouton soleil ou lune mémorise le thème choisi.

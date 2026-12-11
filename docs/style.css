@@ -150,14 +150,92 @@ option { color: var(--foreground); background: var(--card); }
 textarea { width: 100%; min-height: 165px; resize: vertical; padding: 12px; line-height: 1.5; background: var(--background); }
 textarea::placeholder { color: var(--muted); opacity: 1; }
 input[type=checkbox] { accent-color: var(--primary); }
-.weeknav, .weekchoice { display: inline-flex; align-items: center; gap: 7px; }
-.weeknav { margin-left: -5px; }
+.weeknav { display: inline-flex; align-items: center; gap: 7px; margin-left: -5px; }
 .weeknav .iconbtn { color: inherit; width: 32px; }
-.weekchoice { position: relative; font-size: .94rem; font-weight: 480; }
+.weekchoice { font-size: .94rem; font-weight: 480; }
 .short-date { display: none; }
-.weekchoice:hover { text-decoration: underline; text-underline-offset: 4px; }
-.weekchoice:focus-within { outline: 2px solid var(--brand); }
-.weekchoice select { position: absolute; inset: 0; width: 100%; opacity: 0; }
+
+/* Annual timeline */
+.timeline {
+  display: flex; align-items: center; gap: 10px; color: var(--muted);
+  margin: -12px 0 14px; font-variant-numeric: tabular-nums;
+}
+.timeline > svg { color: var(--control); }
+.period { flex-basis: 96px; text-align: center; }
+.period.active { color: var(--brand); }
+.period-name { width: 100%; padding: 3px 0; font-size: .85rem; font-weight: 570; white-space: nowrap; }
+.period-name small { margin-left: 5px; font-size: .74rem; font-weight: 440; }
+.period-name .short-name { display: none; }
+.period-name:hover { color: var(--brand); }
+.week-track { display: flex; position: relative; }
+.week-track::before {
+  content: ""; position: absolute; inset: 50% 0 auto; height: 1px; background: var(--input);
+}
+.active .week-track::before { background: currentColor; opacity: .6; }
+.week-mark { position: relative; flex: 1; min-width: 0; display: grid; place-items: center; height: 28px; padding: 0; }
+.week-mark::before {
+  position: absolute; content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--control);
+}
+.active .week-mark::before { background: currentColor; }
+.week-mark.today::before { background: var(--card); outline: 1.5px solid var(--brand); }
+.week-mark:hover::before { width: 8px; height: 8px; background: var(--brand); }
+.week-mark[aria-current]::before {
+  width: 9px; height: 9px; background: var(--brand); outline: 2px solid var(--background);
+  box-shadow: 0 0 0 3px var(--brand);
+}
+.week-mark::after {
+  content: attr(aria-label); position: absolute; top: 100%; left: 50%; transform: translateX(-50%); z-index: 1;
+  background: var(--secondary); color: var(--foreground); border: 1px solid var(--input);
+  font-size: .8rem; white-space: nowrap; padding: 5px 10px; border-radius: var(--radius);
+  pointer-events: none; visibility: hidden;
+}
+.week-mark:is(:hover, :focus-visible)::after { visibility: visible; }
+.period:first-child .week-mark::after { left: 0; transform: none; }
+.period:last-child .week-mark::after { left: auto; right: 0; transform: none; }
+.week-track:empty { height: 28px; }
+.active .week-track:empty::after {
+  content: ""; position: absolute; top: 10px; left: clamp(5px, var(--position), 100% - 5px); transform: translateX(-50%);
+  width: 9px; height: 9px; border-radius: 50%; background: currentColor;
+}
+.week-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.week-grid h3 { grid-column: 1 / -1; margin: 11px 0 3px; font-size: .86rem; font-weight: 520; }
+.week-grid h3::first-letter { text-transform: uppercase; }
+.week-grid button { display: flex; flex-direction: column; align-items: center; padding: 5px 0; border-radius: var(--radius); font-size: .9rem; font-weight: 580; }
+.week-grid small { display: block; font-size: .73rem; color: var(--muted); font-weight: 430; }
+.week-grid button:hover { background: var(--accent); }
+.week-grid button[aria-current] { background: var(--tint); color: var(--brand); }
+.week-grid button[aria-current] small { color: inherit; }
+@media (max-width: 1060px) {
+  .period-name small { display: none; }
+  .timeline { gap: 6px; }
+}
+@media (max-width: 920px), (pointer: coarse) {
+  .timeline { margin: -6px 0 12px; }
+  .period { flex-basis: auto; }
+  .week-track { display: none; }
+  .period-name { position: relative; padding: 4px 0 19px; }
+  .period-name::before {
+    content: ""; position: absolute; inset: auto 0 8px; height: 2px; background: var(--input);
+  }
+  .active .period-name::before { background: currentColor; }
+  .active .period-name::after {
+    content: ""; position: absolute; bottom: 5px; left: clamp(5px, var(--position), 100% - 5px); transform: translateX(-50%);
+    width: 8px; height: 8px; border-radius: 50%; background: currentColor; outline: 2px solid var(--background);
+  }
+}
+@media (max-width: 620px) {
+  .timeline { gap: 2px; margin: -3px 0 7px; }
+  .timeline > svg { width: 12px; }
+  .timeline:has(.period:nth-of-type(5)) > svg { width: 8px; }
+  .period-name { font-size: clamp(.67rem, 3vw, .8rem); padding-block: 7px 21px; }
+  .period-name span { display: none; }
+  .period-name .short-name { display: inline; }
+  .week-grid { gap: 3px; }
+  dialog:has(.week-grid) { max-width: 94vw; padding: 14px; }
+  .week-grid h3 { margin-top: 7px; }
+  .week-grid small { font-size: clamp(.68rem, 3.1vw, .73rem); letter-spacing: -.025em; }
+}
+
 .tabs, .seg { display: inline-flex; gap: 26px; }
 .tabs button, .seg button {
   color: var(--muted); font-weight: 550; padding: 10px 0 14px; font-size: .98rem;
@@ -399,7 +477,7 @@ dialog .actions { justify-content: end; margin-top: 20px; }
   .hero-content { width: 100%; padding: 20px; }
   .hero h1 { font-size: clamp(1.85rem, 6.8vw, 2.05rem); max-width: 73%; }
   .hero::after { background: linear-gradient(90deg, var(--hero-base), color-mix(in srgb,var(--hero-base) 80%,transparent) 48%, transparent 97%); }
-  .weekchoice { font-size: .86rem; gap: 2px; }
+  .weekchoice { font-size: .86rem; }
   .weeknav { gap: 2px; }
   .weeknav .iconbtn { width: 28px; }
   .dashgrid { margin-top: 14px; }
