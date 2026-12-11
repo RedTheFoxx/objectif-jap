@@ -55,7 +55,37 @@
   --hero-base: #f2e8d8;
 }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; background: var(--background); }
+body { margin: 0; min-height: 100vh; isolation: isolate; }
+@media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    z-index: -1;
+  }
+  body::before {
+    inset: 0;
+    background:
+      url(assets/papier.svg),
+      radial-gradient(ellipse at 48% 42%, transparent 36%, #bd9053 110%);
+    opacity: .09;
+  }
+  body::after {
+    left: 0;
+    bottom: 0;
+    width: min(540px, 42vw, 50vh);
+    aspect-ratio: 6 / 7;
+    background: linear-gradient(65deg, #edc68e30, #edc68e14 65%, #edc68e21);
+    mask: url(assets/japon.svg) center / contain no-repeat;
+  }
+  [data-theme=light] body::before { opacity: .13; }
+  [data-theme=light] body::after {
+    background: linear-gradient(65deg, #80512035, #8051201a 65%, #80512026);
+  }
+  @media (max-width: 920px) {
+    body::after { width: min(78vw, 44vh); bottom: calc(68px + env(safe-area-inset-bottom)); opacity: .54; }
+  }
+}
 button, input, textarea, select { font: inherit; }
 button, select, label.file, summary { cursor: pointer; }
 button, a, input, select, textarea, summary { touch-action: manipulation; }
