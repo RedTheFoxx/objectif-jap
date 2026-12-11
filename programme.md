@@ -1,6 +1,7 @@
 # Programme de japonais — novembre 2026 → décembre 2027
 
-**Version 2.2 — 9 décembre 2026**  
+**Version 2.3 — 11 décembre 2026**
+
 **Parcours autonome adossé aux objectifs linguistiques de L1 LLCER japonais (Inalco)**  
 Apprenant : Red · Professeur et interlocuteur pédagogique IA : Hakai (ChatGPT)
 
@@ -111,86 +112,90 @@ Les longueurs sont indicatives (kana et kanji, ponctuation comprise dans un comp
 
 ## 5. Calendrier détaillé des 58 semaines
 
-Chaque ligne décrit le travail spécifique de la semaine, auquel s’ajoutent les TD récurrents. Tous les dialogues, jeux de rôle, entretiens et échanges pédagogiques du tableau sont réalisés avec Hakai en mode vocal, sauf les activités d’écoute de documents authentiques et les exercices individuels. Les fins de mois servent au suivi quantitatif. Les leçons et sous-notions sont des repères de progression : suivre l’ordre exact et les exercices de l’édition Genki utilisée. Les semaines d’examen et de vacances limitent les nouveautés.
+1. Choisir la semaine en cours et lire son objectif. Commencer par le cours, puis passer à la lecture et à la pratique orale et écrite.
+2. En semaine normale à partir de janvier, compléter les cinq travaux dirigés de la section 3.
+3. Vérifier les acquis avec la dernière consigne. Noter les difficultés et décider quoi reprendre la semaine suivante.
+
+Tous les dialogues, jeux de rôle, entretiens et échanges pédagogiques du tableau sont réalisés avec Hakai en mode vocal, sauf les activités d’écoute de documents authentiques et les exercices individuels. Les fins de mois servent au suivi quantitatif. Les leçons et sous-notions sont des repères de progression : suivre l’ordre exact et les exercices de l’édition Genki utilisée. Les semaines d’examen et de vacances limitent les nouveautés.
 
 
 ### Pré-rentrée — S1 à S6
 
-| Sem. | Lundi | Cours / grammaire | Kanji / lecture | Oral / écrit | Validation spécifique |
-|---|---|---|---|---|---|
-| S1 | 23/11/2026 | Hiragana あ→そ (historique) | Écriture et lecture des 25 premiers kana | Répéter les sons ; écoute débutant | Écrire et reconnaître les 25 kana |
-| S2 | 30/11/2026 | Hiragana た→ほ, dakuten et handakuten (historique) | Dictée de syllabes et mots | Lecture à voix haute | Test aléatoire des séries étudiées |
-| S3 | 07/12/2026 | Tous les hiragana et katakana, yōon, petit っ/ッ, ー, sons étrangers | Révisions ciblées des 92 kana de base | Dictée et lecture de phrases | Examen des kana le 13/12 à 10 h |
-| S4 | 14/12/2026 | Consolidation post-examen ; salutations ; diagnostic des particules は・が・の | Premiers kanji : 日、本、人, nombres utiles | Autoprésentation courte et lecture | Correction de l’examen ; 5 kanji reconnus |
-| S5 | 21/12/2026 | Vacances : semaine légère | Révisions kana, premiers kanji, mots d’emprunt | Écoute libre et salutations | Pas de nouvelle charge ; révisions maintenues |
-| S6 | 28/12/2026 | Vacances : semaine légère ; préparer Genki | Objectif 10 kanji ; bilan du vocabulaire connu | Enregistrement de référence : 30 s | Préparer manuel et journal de suivi |
+| Sem. | Lundi | Objectif de la semaine | Cours / grammaire | Kanji / lecture | Oral / écrit | Validation spécifique |
+|---|---|---|---|---|---|---|
+| S1 | 23/11/2026 | Découvrir les hiragana | Étudier les séries de あ à そ | Lire et écrire les 25 premiers kana | Écouter un extrait pour débutants et répéter les sons | Reconnaître et écrire les 25 kana de mémoire |
+| S2 | 30/11/2026 | Découvrir les variantes des kana | Étudier les hiragana de た à ほ, les dakuten et les handakuten | Écrire des syllabes et des mots sous la dictée | Lire les mots à voix haute | Reconnaître les séries étudiées dans le désordre |
+| S3 | 07/12/2026 | Maîtriser les kana | Revoir les deux syllabaires, les combinaisons (yōon), le petit っ/ッ, le signe ー et les sons étrangers | Réviser les 92 hiragana et katakana de base en ciblant les confusions | Écrire sous la dictée et lire des phrases à voix haute | Passer l’examen des kana le 13 décembre à 10 h |
+| S4 | 14/12/2026 | Saluer et se présenter | Consolider les kana, revoir les salutations et tester は・が・の | Découvrir 日、本、人 et les nombres utiles | Lire un texte court et se présenter en quelques phrases | Corriger l’examen et reconnaître 5 kanji |
+| S5 | 21/12/2026 | Garder le rythme en vacances | Alléger la semaine sans ajouter de nouvelle notion | Revoir les kana, les premiers kanji et les mots d’emprunt | Écouter un contenu au choix et pratiquer les salutations | Maintenir les révisions sans augmenter la charge |
+| S6 | 28/12/2026 | Préparer la rentrée | Préparer Genki à un rythme léger pendant les vacances | Viser 10 kanji et faire le point sur le vocabulaire connu | Enregistrer 30 secondes de parole pour mesurer les progrès futurs | Préparer le manuel et le journal de suivi |
 
 ### Semestre 1 — S7 à S31
 
-| Sem. | Lundi | Cours / grammaire | Kanji / lecture | Oral / écrit | Validation spécifique |
-|---|---|---|---|---|---|
-| S7 | 04/01/2027 | Genki L1 : XはYです, か, の ; diagnostic | Nombres, âge, nationalité, métiers ; Anki | Se présenter, poser des questions | Exercices L1 + 5 phrases originales |
-| S8 | 11/01/2027 | Genki L2 : これ・それ・あれ, この・その・あの, ここ・そこ・あそこ, も | Prix, nombres, lecture d’étiquettes | Jeu de rôle en magasin ; thème/version | Distinguer démonstratifs objets, lieux et déterminants |
-| S9 | 18/01/2027 | Genki L3 : verbes en ます, を・に・で, temps, fréquence | Kanji nombres, temps et argent | Décrire une journée, proposer une activité | Conjuguer 10 verbes ; 5 phrases avec particules |
-| S10 | 25/01/2027 | Genki L3 : consolidation, invitations, ordre des constituants | 25 kanji visés ; premier Tadoku 0 | Rédaction de 30 caractères et dialogue | Test L1–L3 sans aide ; bilan janvier |
-| S11 | 01/02/2027 | Genki L4 : あります・います, localisation, passé | Kanji de position et jours | Décrire une pièce et ce qui s’y trouve | Choisir ある/いる et les particules adaptées |
-| S12 | 08/02/2027 | Genki L4 : passé poli, durée, も・と | Lecture et kanji du chapitre | Raconter un week-end | Mini-test passé affirmatif/négatif |
-| S13 | 15/02/2027 | Genki L5 : adjectifs en い et な, 好き, きらい | Couleurs, goûts et descriptions | Décrire cinq objets ou personnes | Conjuguer adjectifs au présent et au passé |
-| S14 | 22/02/2027 | Genki L5 : adjectifs, ましょう, consolidation | 50 kanji visés ; lecture graduée | Rédaction de 45 caractères ; comparaison de registres déjà connus | Test L4–L5 ; bilan février |
-| S15 | 01/03/2027 | Genki L6 : forme en て (ichidan, godan, irréguliers) | Kanji et verbes fréquents | Donner des consignes simples | Conjuguer 20 verbes variés en て |
-| S16 | 08/03/2027 | Genki L6 : てください, てもいい, てはいけない, から | Lecture de règles et consignes | Demander une permission, expliquer une interdiction | Exercices et dialogue sans modèle |
-| S17 | 15/03/2027 | Genki L7 : ている, descriptions et famille | Kanji famille et activités | Décrire une personne et ses habitudes | Distinguer action en cours et état selon le verbe |
-| S18 | 22/03/2027 | Partiels S1 : L1–L7 (du 22 au 28 mars) | Révision, dictée et lecture | Oral, écrit environ 60 caractères, thème/version | Notes par matière et plan de correction |
-| S19 | 29/03/2027 | Correction des partiels ; L7 consolidation | 80 kanji visés ; reprendre les erreurs | Réécrire la production corrigée | Rattrapage ciblé ; bilan mars |
-| S20 | 05/04/2027 | Genki L8 : formes courtes, pensée et discours rapporté | Kanji L8 ; lecture de dialogues | Passer du poli au neutre ; exprimer une opinion | Transformer 10 phrases et justifier le registre |
-| S21 | 12/04/2027 | Genki L8 : ないでください, の nominalisant, structures du chapitre | Anki et lecture graduée | Dire ce qu’on aime faire ; dialogue neutre | Workbook L8 et mini-test |
-| S22 | 19/04/2027 | Genki L9 : passé court, relatives, まだ〜ていません | Kanji L9, vocabulaire des souvenirs | Raconter une expérience simple | Distinguer formes courtes présentes/passées |
-| S23 | 26/04/2027 | Genki L9 : consolidation et justification | 110 kanji visés ; récit gradué | Rédaction de 80 caractères | Test L8–L9 et bilan avril |
-| S24 | 03/05/2027 | Genki L10 : comparaisons, つもり, なる | Kanji et vocabulaire voyages | Comparer deux villes ou loisirs | Utiliser より・ほうが・一番 |
-| S25 | 10/05/2027 | Genki L10 : moyens, déplacements, durée | Lecture de programme de voyage | Expliquer un itinéraire et un projet | Dialogue et traduction courte |
-| S26 | 17/05/2027 | Genki L11 : たい, たり〜たりする, ことがある | Kanji L11, activités | Exprimer désirs et expériences | Produire des phrases sans modèle |
-| S27 | 24/05/2027 | Genki L11 : consolidation et particules | 140 kanji visés ; lecture graduée | Rédaction de 90 caractères | Test L10–L11 ; bilan mai (compléter début juin si besoin) |
-| S28 | 31/05/2027 | Genki L12 : んです, すぎる, ほうがいい | Kanji L12 ; vocabulaire santé | Jeu de rôle chez le médecin | Expliquer une situation, donner un conseil |
-| S29 | 07/06/2027 | Genki L12 : ので, なければいけない et consolidation | Révision du lexique et des formes de Genki I | Conseils, obligations ; rédaction 100 caractères | Workbook L12 et diagnostic N5 |
-| S30 | 14/06/2027 | Révisions S1 : Genki I complet | 150 kanji, environ 1 000 mots visés | Écoute N5, rédaction et oral d’entraînement | Examen blanc N5 chronométré (format disponible) |
-| S31 | 21/06/2027 | Examens S1 (21–27 juin) | Lecture, kanji et vocabulaire sans aide | Conversation 5–10 min, rédaction et traduction | Barème semestriel, correction et décision de passage |
+| Sem. | Lundi | Objectif de la semaine | Cours / grammaire | Kanji / lecture | Oral / écrit | Validation spécifique |
+|---|---|---|---|---|---|---|
+| S7 | 04/01/2027 | Faire connaissance | Genki, leçon 1 · Tester ses acquis sur XはYです, か et の | Revoir les nombres, l’âge, les nationalités et les métiers avec Anki | Se présenter et poser des questions | Faire les exercices de la leçon 1 et créer 5 phrases |
+| S8 | 11/01/2027 | Faire des achats | Genki, leçon 2 · Étudier これ・それ・あれ, この・その・あの, ここ・そこ・あそこ et も | Lire des étiquettes et repérer les prix | Simuler un achat et traduire dans les deux sens | Distinguer les démonstratifs pour les objets, les lieux et les noms |
+| S9 | 18/01/2027 | Décrire sa journée | Genki, leçon 3 · Étudier les verbes en ます, を・に・で, le temps et la fréquence | Lire les kanji des nombres, du temps et de l’argent | Décrire une journée et proposer une activité | Conjuguer 10 verbes et écrire 5 phrases avec des particules |
+| S10 | 25/01/2027 | Proposer une sortie | Genki, leçon 3 · Revoir les invitations et l’ordre des mots | Viser 25 kanji et lire un premier livre Tadoku de niveau 0 | Écrire 30 caractères et jouer un dialogue | Tester les leçons 1 à 3 sans aide et faire le bilan de janvier |
+| S11 | 01/02/2027 | Situer objets et personnes | Genki, leçon 4 · Étudier あります・います, la localisation et le passé | Lire les kanji des positions et des jours | Décrire une pièce et ce qui s’y trouve | Choisir entre ある et いる et utiliser les bonnes particules |
+| S12 | 08/02/2027 | Raconter son week-end | Genki, leçon 4 · Revoir le passé poli, la durée, も et と | Lire le texte et réviser les kanji du chapitre | Raconter un week-end | Tester les formes affirmative et négative du passé |
+| S13 | 15/02/2027 | Décrire ses goûts | Genki, leçon 5 · Étudier les adjectifs en い et な, 好き et きらい | Apprendre à décrire les couleurs et les goûts | Décrire 5 objets ou personnes | Conjuguer les adjectifs au présent et au passé |
+| S14 | 22/02/2027 | Inviter et décrire | Genki, leçon 5 · Consolider les adjectifs et travailler ましょう | Viser 50 kanji et lire un texte gradué | Écrire 45 caractères et comparer les registres déjà connus | Tester les leçons 4 et 5 et faire le bilan de février |
+| S15 | 01/03/2027 | Former les verbes en て | Genki, leçon 6 · Former le て des verbes ichidan, godan et irréguliers | Associer les verbes fréquents à leurs kanji | Donner des consignes simples | Conjuguer 20 verbes variés en て |
+| S16 | 08/03/2027 | Demander la permission | Genki, leçon 6 · Étudier てください, てもいい, てはいけない et から | Lire des règles et des consignes | Demander une permission et expliquer une interdiction | Faire les exercices et jouer un dialogue sans modèle |
+| S17 | 15/03/2027 | Présenter sa famille | Genki, leçon 7 · Décrire une personne et ses activités avec ている | Lire les kanji de la famille et des activités | Décrire une personne et ses habitudes | Distinguer une action en cours d’un état selon le verbe |
+| S18 | 22/03/2027 | Passer les premiers partiels | Passer les partiels du semestre 1 sur les leçons 1 à 7 | Réviser, écrire sous la dictée et lire | Passer l’oral, écrire environ 60 caractères et traduire dans les deux sens | Relever les notes par matière et préparer les corrections |
+| S19 | 29/03/2027 | Corriger les partiels | Reprendre les erreurs des partiels et consolider la leçon 7 | Viser 80 kanji et retravailler les erreurs | Réécrire la production corrigée | Rattraper les points faibles et faire le bilan de mars |
+| S20 | 05/04/2027 | Donner son avis | Genki, leçon 8 · Étudier les formes courtes et le discours rapporté | Revoir les kanji de la leçon 8 et lire des dialogues | Passer du registre poli au neutre et exprimer une opinion | Transformer 10 phrases et justifier le registre |
+| S21 | 12/04/2027 | Parler de ses loisirs | Genki, leçon 8 · Étudier ないでください et la nominalisation avec の | Réviser avec Anki et lire un texte gradué | Dire ce qu’on aime faire dans un dialogue au registre neutre | Finir le cahier d’exercices de la leçon 8 et passer un mini-test |
+| S22 | 19/04/2027 | Raconter un souvenir | Genki, leçon 9 · Étudier le passé court, les relatives et まだ〜ていません | Revoir les kanji de la leçon 9 et le vocabulaire des souvenirs | Raconter une expérience simple | Distinguer les formes courtes du présent et du passé |
+| S23 | 26/04/2027 | Justifier ses choix | Genki, leçon 9 · Consolider les acquis et apprendre à se justifier | Viser 110 kanji et lire un récit gradué | Écrire un texte de 80 caractères | Tester les leçons 8 et 9 et faire le bilan d’avril |
+| S24 | 03/05/2027 | Comparer deux villes | Genki, leçon 10 · Étudier les comparaisons, つもり et なる | Lire les kanji et le vocabulaire du voyage | Comparer deux villes ou deux loisirs | Utiliser より・ほうが・一番 |
+| S25 | 10/05/2027 | Expliquer un itinéraire | Genki, leçon 10 · Étudier les moyens de transport, les déplacements et la durée | Lire un programme de voyage | Expliquer un itinéraire et un projet | Jouer un dialogue et faire une courte traduction |
+| S26 | 17/05/2027 | Exprimer ses envies | Genki, leçon 11 · Étudier たい, たり〜たりする et ことがある | Revoir les kanji de la leçon 11 et les activités | Parler de ses envies et de ses expériences | Créer des phrases sans modèle |
+| S27 | 24/05/2027 | Préciser ses activités | Genki, leçon 11 · Consolider les acquis et revoir les particules | Viser 140 kanji et lire un texte gradué | Écrire un texte de 90 caractères | Tester les leçons 10 et 11 et faire le bilan de mai, à finir début juin si besoin |
+| S28 | 31/05/2027 | Donner un conseil | Genki, leçon 12 · Étudier んです, すぎる et ほうがいい | Lire les kanji de la leçon 12 et le vocabulaire de la santé | Jouer une consultation chez le médecin | Expliquer une situation et donner un conseil |
+| S29 | 07/06/2027 | Exprimer une obligation | Genki, leçon 12 · Consolider ので et なければいけない | Revoir le vocabulaire et les formes de Genki I | Donner des conseils, exprimer des obligations et écrire 100 caractères | Finir le cahier d’exercices de la leçon 12 et évaluer son niveau N5 |
+| S30 | 14/06/2027 | Préparer le niveau N5 | Réviser l’ensemble de Genki I | Viser 150 kanji et environ 1 000 mots | Travailler l’écoute N5, la rédaction et l’oral | Passer un examen blanc N5 chronométré au format disponible |
+| S31 | 21/06/2027 | Valider le premier semestre | Passer les examens du semestre 1 | Lire et tester les kanji et le vocabulaire sans aide | Converser 5 à 10 min, rédiger et traduire | Appliquer le barème, corriger et décider du passage au semestre 2 |
 
 ### Transition — S32
 
-| Sem. | Lundi | Cours / grammaire | Kanji / lecture | Oral / écrit | Validation spécifique |
-|---|---|---|---|---|---|
-| S32 | 28/06/2027 | Transition : consolidation et introduction L13 | Revoir les points faibles ; verbes potentiels | Dire ce qu’on sait faire | Plan de remédiation ; démarrage doux de Genki II |
+| Sem. | Lundi | Objectif de la semaine | Cours / grammaire | Kanji / lecture | Oral / écrit | Validation spécifique |
+|---|---|---|---|---|---|---|
+| S32 | 28/06/2027 | Passer à Genki II | Consolider les acquis et découvrir la leçon 13 | Revoir les points faibles et les verbes au potentiel | Dire ce qu’on sait faire | Planifier les corrections et commencer Genki II en douceur |
 
 ### Semestre 2 — S33 à S58
 
-| Sem. | Lundi | Cours / grammaire | Kanji / lecture | Oral / écrit | Validation spécifique |
-|---|---|---|---|---|---|
-| S33 | 05/07/2027 | Genki L13 : potentiel, し, そう (apparence), てみる | Kanji L13 et loisirs | Parler de capacités et projets | Conjuguer les potentiels et les employer |
-| S34 | 12/07/2027 | Genki L14 : ほしい, かもしれない, たらどう, don/réception | Kanji L14 ; objets et cadeaux | Conseiller un ami, raconter un échange | Distinguer あげる・くれる・もらう |
-| S35 | 19/07/2027 | Genki L14 : consolidation ; しか・も ; lecture | Révision du lexique ; livre gradué | Expliquer ses souhaits et incertitudes | Workbook L13–L14 |
-| S36 | 26/07/2027 | Genki L15 : volitif, intention, ておく, propositions relatives | 190 kanji visés ; lecture de descriptions | Décrire des plans ; rédaction 130 caractères | Test L13–L15 et bilan juillet |
-| S37 | 02/08/2027 | Vacances : semaine légère (2 août) | Anki, lecture plaisir | Immersion libre ; anime avec sous-titres japonais si accessible | Révisions maintenues ; aucun nouveau chapitre obligatoire |
-| S38 | 09/08/2027 | Genki L16 : てあげる・てくれる・てもらう, demande polie | Kanji L16 ; services | Demander un service et remercier | Jeux de rôle et exercices |
-| S39 | 16/08/2027 | Genki L16 : といい, 時, excuses | Lecture de récit simple | Raconter un incident, s’excuser | Workbook L16 et traduction |
-| S40 | 23/08/2027 | Genki L17 : ouï-dire, って, たら, なくてもいい, みたい | 220 kanji visés ; récit gradué | Rapporter une information ; rédaction 160 caractères | Distinguer apparence et ouï-dire ; bilan août |
-| S41 | 30/08/2027 | Genki L17 : 前に, てから et révisions | Lecture et kanji L17 | Raconter une suite d’événements | Mini-test L16–L17 |
-| S42 | 06/09/2027 | Genki L18 : transitifs/intransitifs, てしまう, と conditionnel | Kanji L18 ; paires verbales | Décrire un changement ou un incident | Employer les paires et particules correctes |
-| S43 | 13/09/2027 | Genki L18 : ながら, ばよかった ; Genki L19 introduction honorifiques | Lecture et lexique des registres | Exprimer le regret et remercier | Test L18 et premières transformations honorifiques |
-| S44 | 20/09/2027 | Partiels S2 (20–26 septembre) : L13–L18 et L19 si étudiée | Révisions, lecture, compréhension orale | Rédaction 200 caractères, oral 8–10 min | Évaluation intermédiaire et correction |
-| S45 | 27/09/2027 | Genki L19 : honorifiques, てくれてありがとう, てよかった, はず | 260 kanji visés ; bilan septembre | Dialogue avec un supérieur | Identifier le registre approprié, workbook L19 |
-| S46 | 04/10/2027 | Genki L20 : formes humbles, お〜する, ないで | Kanji L20 ; japonais du travail | Jeu de rôle téléphonique formel | Distinguer honorifique et humble |
-| S47 | 11/10/2027 | Genki L20 : かどうか, という, やすい・にくい | Lecture de documents courts | Expliquer son métier simplement | Workbook L20, thème/version |
-| S48 | 18/10/2027 | Genki L21 : passif, てある | Kanji L21 ; lecture de petits récits | Raconter un incident au passif | Conjuguer le passif et distinguer てある/ている |
-| S49 | 25/10/2027 | Genki L21 : 間に, adjectif + する, てほしい | 300 kanji visés ; texte adapté NHK Easy | Rédaction 230 caractères | Test L19–L21, bilan octobre |
-| S50 | 01/11/2027 | Genki L22 : causatif, なさい, ば, のに | Kanji L22 ; règles et obligations | Raconter une consigne ou une contrainte | Conjuguer le causatif et comparer au passif |
-| S51 | 08/11/2027 | Genki L22 : structures restantes, consolidation | Lecture et révision des paires verbales | Exprimer une condition et un contraste | Workbook L22 et thème/version |
-| S52 | 15/11/2027 | Genki L23 : causatif-passif, ても, ことにする, まで, 方 | Kanji L23 ; complément à Genki | Exprimer une décision et raconter une expérience | Exercices L23 et test des formes complexes |
-| S53 | 22/11/2027 | Consolidation Genki II ; premier blanc N4 | 330 kanji visés ; lecture et vocabulaire | Rédaction 260 caractères ; écoute chronométrée | Blanc N4 et diagnostic détaillé |
-| S54 | 29/11/2027 | Semaine légère : remédiation ciblée L19–L23 | Anki et lecture adaptée | Mini-dialogue et reprise des erreurs | Bilan novembre ; pas d’inscription JLPT requise |
-| S55 | 06/12/2027 | Révisions annuelles : grammaire, kanji et vocabulaire | Deuxième entraînement N4 ou sections faibles | Rédaction 300 caractères et préparation d’exposé | Corriger les points faibles avant examen |
-| S56 | 13/12/2027 | Examens S2 (13–19 décembre) | Épreuves sans aide, lecture et écoute | Conversation 10–15 min, exposé 5 min, rédaction 300 caractères | Validation annuelle selon barème ; enregistrer l’oral |
-| S57 | 20/12/2027 | Vacances : semaine légère | Lecture plaisir et révision | Immersion libre, dialogue facultatif avec Hakai | Conserver le contact avec la langue |
-| S58 | 27/12/2027 | Bilan annuel (27–31 décembre) | 350 kanji, 2 000 mots visés ; inventaire réel | Comparer les enregistrements et productions de janvier et décembre | Rapport de compétences, remédiation et proposition L2/N3 2028 |
+| Sem. | Lundi | Objectif de la semaine | Cours / grammaire | Kanji / lecture | Oral / écrit | Validation spécifique |
+|---|---|---|---|---|---|---|
+| S33 | 05/07/2027 | Parler de ses capacités | Genki, leçon 13 · Étudier le potentiel, し, そう (apparence) et てみる | Lire les kanji de la leçon 13 et le vocabulaire des loisirs | Parler de ses capacités et de ses projets | Conjuguer les verbes au potentiel et les employer |
+| S34 | 12/07/2027 | Offrir et recevoir | Genki, leçon 14 · Étudier ほしい, かもしれない, たらどう et les verbes pour donner et recevoir | Revoir les kanji de la leçon 14, les objets et les cadeaux | Conseiller un ami et raconter un échange | Distinguer あげる・くれる・もらう |
+| S35 | 19/07/2027 | Exprimer ses souhaits | Genki, leçon 14 · Consolider しか et も par la lecture | Revoir le lexique et lire un livre gradué | Expliquer ses souhaits et ses incertitudes | Finir les exercices des leçons 13 et 14 |
+| S36 | 26/07/2027 | Décrire ses projets | Genki, leçon 15 · Étudier le volitif, l’intention, ておく et les relatives | Viser 190 kanji et lire des descriptions | Décrire ses projets en 130 caractères | Tester les leçons 13 à 15 et faire le bilan de juillet |
+| S37 | 02/08/2027 | Lire pour le plaisir | Garder une semaine de vacances légère | Réviser avec Anki et lire pour le plaisir | Choisir une activité libre, par exemple un anime sous-titré en japonais | Maintenir les révisions sans nouveau chapitre obligatoire |
+| S38 | 09/08/2027 | Demander un service | Genki, leçon 16 · Étudier てあげる・てくれる・てもらう et les demandes polies | Revoir les kanji de la leçon 16 et le vocabulaire des services | Demander un service et remercier | Faire les exercices et jouer des situations concrètes |
+| S39 | 16/08/2027 | Présenter ses excuses | Genki, leçon 16 · Étudier といい, 時 et les excuses | Lire un récit simple | Raconter un incident et s’excuser | Faire les exercices de la leçon 16 et une traduction |
+| S40 | 23/08/2027 | Rapporter une information | Genki, leçon 17 · Étudier le ouï-dire, って, たら, なくてもいい et みたい | Viser 220 kanji et lire un récit gradué | Rapporter une information et écrire 160 caractères | Distinguer apparence et ouï-dire et faire le bilan d’août |
+| S41 | 30/08/2027 | Ordonner un récit | Genki, leçon 17 · Revoir 前に et てから | Lire et revoir les kanji de la leçon 17 | Raconter une suite d’événements | Tester les leçons 16 et 17 |
+| S42 | 06/09/2027 | Décrire un changement | Genki, leçon 18 · Étudier les verbes transitifs et intransitifs, てしまう et le と conditionnel | Réviser les kanji de la leçon 18 et les paires de verbes | Décrire un changement ou un incident | Employer les bonnes paires de verbes et les bonnes particules |
+| S43 | 13/09/2027 | Exprimer un regret | Genki, leçons 18 et 19 · Étudier ながら et ばよかった, puis découvrir les honorifiques | Lire et repérer les registres de langue | Exprimer un regret et remercier | Tester la leçon 18 et transformer des phrases au registre honorifique |
+| S44 | 20/09/2027 | Passer les seconds partiels | Passer les partiels sur les leçons 13 à 18 et la 19 si elle a été étudiée | Réviser la lecture et la compréhension orale | Écrire 200 caractères et parler 8 à 10 min | Évaluer les acquis et corriger les épreuves |
+| S45 | 27/09/2027 | Parler à un supérieur | Genki, leçon 19 · Étudier les honorifiques, てくれてありがとう, てよかった et はず | Viser 260 kanji et faire le bilan de septembre | Jouer un dialogue avec un supérieur | Choisir le registre adapté et finir les exercices de la leçon 19 |
+| S46 | 04/10/2027 | Téléphoner au travail | Genki, leçon 20 · Étudier les formes humbles, お〜する et ないで | Revoir les kanji de la leçon 20 et le japonais du travail | Simuler un appel formel | Distinguer les formes honorifiques et humbles |
+| S47 | 11/10/2027 | Expliquer son métier | Genki, leçon 20 · Étudier かどうか, という et やすい・にくい | Lire des documents courts | Expliquer son métier simplement | Faire les exercices de la leçon 20 et traduire dans les deux sens |
+| S48 | 18/10/2027 | Raconter au passif | Genki, leçon 21 · Étudier le passif et てある | Revoir les kanji de la leçon 21 et lire de petits récits | Raconter un incident au passif | Conjuguer le passif et distinguer てある de ている |
+| S49 | 25/10/2027 | Formuler une demande | Genki, leçon 21 · Étudier 間に, les adjectifs avec する et てほしい | Viser 300 kanji et lire un texte adapté de NHK Easy | Écrire un texte de 230 caractères | Tester les leçons 19 à 21 et faire le bilan d’octobre |
+| S50 | 01/11/2027 | Donner une consigne | Genki, leçon 22 · Étudier le causatif, なさい, ば et のに | Revoir les kanji de la leçon 22, les règles et les obligations | Rapporter une consigne ou une contrainte | Conjuguer le causatif et le comparer au passif |
+| S51 | 08/11/2027 | Exprimer une condition | Genki, leçon 22 · Finir les structures de la leçon et consolider les acquis | Lire et revoir les paires de verbes | Exprimer une condition et un contraste | Faire les exercices de la leçon 22 et traduire dans les deux sens |
+| S52 | 15/11/2027 | Annoncer une décision | Genki, leçon 23 · Étudier le causatif-passif, ても, ことにする, まで et 方 | Revoir les kanji de la leçon 23 et les caractères complémentaires | Exprimer une décision et raconter une expérience | Faire les exercices de la leçon 23 et tester les formes complexes |
+| S53 | 22/11/2027 | Évaluer son niveau N4 | Consolider Genki II et passer un premier examen blanc N4 | Viser 330 kanji et revoir la lecture et le vocabulaire | Écrire 260 caractères et travailler l’écoute chronométrée | Analyser en détail les résultats du blanc N4 |
+| S54 | 29/11/2027 | Reprendre les difficultés | Alléger la semaine et cibler les difficultés des leçons 19 à 23 | Réviser avec Anki et lire un texte adapté | Jouer un mini-dialogue et corriger les erreurs | Faire le bilan de novembre, sans obligation d’inscription au JLPT |
+| S55 | 06/12/2027 | Préparer les examens | Réviser la grammaire, les kanji et le vocabulaire de l’année | Faire un deuxième entraînement N4 ou cibler les sections fragiles | Écrire 300 caractères et préparer un exposé | Corriger les points faibles avant l’examen |
+| S56 | 13/12/2027 | Valider le second semestre | Passer les examens du semestre 2 | Passer les épreuves de lecture et d’écoute sans aide | Converser 10 à 15 min, faire un exposé de 5 min et écrire 300 caractères | Appliquer le barème annuel et enregistrer l’oral |
+| S57 | 20/12/2027 | Pratiquer en vacances | Alléger le travail pendant les vacances | Lire pour le plaisir et réviser | Choisir une activité en japonais ou dialoguer avec Hakai si souhaité | Garder le contact avec la langue |
+| S58 | 27/12/2027 | Faire le bilan annuel | Faire le point sur les acquis de l’année | Comparer les acquis aux cibles de 350 kanji et 2 000 mots | Comparer les enregistrements et les productions de janvier et décembre | Rédiger le bilan, cibler les lacunes et proposer un parcours L2/N3 pour 2028 |
 
 ## 6. Ouverture culturelle — entièrement facultative
 
@@ -341,6 +346,8 @@ Références :
 - Programme personnel initial du 20 novembre 2026, version conservée comme archive.
 
 ## 10. Historique des modifications
+
+Version 2.3 — Chaque semaine porte un objectif pratique. Les quatre consignes précisent quoi étudier, comment mettre la notion en pratique et comment vérifier les acquis. Les dates, les volumes et les critères de réussite sont conservés.
 
 Version 2.2 : recentrage exclusif des objectifs, cours obligatoires et évaluations sur la langue ; retrait de la civilisation des UE obligatoires, du planning, du journal de suivi et des examens ; conservation des thèmes culturels en libre découverte, sans échéance ; moyenne sur 18 coefficients et charge hebdomadaire obligatoire de 5 h 55. Les 58 semaines, les objectifs linguistiques, les dates d’examen et l’accompagnement oral par Hakai sont inchangés.
 

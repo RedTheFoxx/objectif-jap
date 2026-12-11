@@ -1,352 +1,412 @@
 export const weeks = [
   [
-    "Hiragana あ→そ (historique)",
-    "Écriture et lecture des 25 premiers kana",
-    "Répéter les sons ; écoute débutant",
-    "Écrire et reconnaître les 25 kana"
+    "Étudier les séries de あ à そ",
+    "Lire et écrire les 25 premiers kana",
+    "Écouter un extrait pour débutants et répéter les sons",
+    "Reconnaître et écrire les 25 kana de mémoire"
   ],
   [
-    "Hiragana た→ほ, dakuten et handakuten (historique)",
-    "Dictée de syllabes et mots",
-    "Lecture à voix haute",
-    "Test aléatoire des séries étudiées"
+    "Étudier les hiragana de た à ほ, les dakuten et les handakuten",
+    "Écrire des syllabes et des mots sous la dictée",
+    "Lire les mots à voix haute",
+    "Reconnaître les séries étudiées dans le désordre"
   ],
   [
-    "Tous les hiragana et katakana, yōon, petit っ/ッ, ー, sons étrangers",
-    "Révisions ciblées des 92 kana de base",
-    "Dictée et lecture de phrases",
-    "Examen des kana le 13/12 à 10 h"
+    "Revoir les deux syllabaires, les combinaisons (yōon), le petit っ/ッ, le signe ー et les sons étrangers",
+    "Réviser les 92 hiragana et katakana de base en ciblant les confusions",
+    "Écrire sous la dictée et lire des phrases à voix haute",
+    "Passer l’examen des kana le 13 décembre à 10 h"
   ],
   [
-    "Consolidation post-examen ; salutations ; diagnostic des particules は・が・の",
-    "Premiers kanji : 日、本、人, nombres utiles",
-    "Autoprésentation courte et lecture",
-    "Correction de l’examen ; 5 kanji reconnus"
+    "Consolider les kana, revoir les salutations et tester は・が・の",
+    "Découvrir 日、本、人 et les nombres utiles",
+    "Lire un texte court et se présenter en quelques phrases",
+    "Corriger l’examen et reconnaître 5 kanji"
   ],
   [
-    "Vacances : semaine légère",
-    "Révisions kana, premiers kanji, mots d’emprunt",
-    "Écoute libre et salutations",
-    "Pas de nouvelle charge ; révisions maintenues"
+    "Alléger la semaine sans ajouter de nouvelle notion",
+    "Revoir les kana, les premiers kanji et les mots d’emprunt",
+    "Écouter un contenu au choix et pratiquer les salutations",
+    "Maintenir les révisions sans augmenter la charge"
   ],
   [
-    "Vacances : semaine légère ; préparer Genki",
-    "Objectif 10 kanji ; bilan du vocabulaire connu",
-    "Enregistrement de référence : 30 s",
-    "Préparer manuel et journal de suivi"
+    "Préparer Genki à un rythme léger pendant les vacances",
+    "Viser 10 kanji et faire le point sur le vocabulaire connu",
+    "Enregistrer 30 secondes de parole pour mesurer les progrès futurs",
+    "Préparer le manuel et le journal de suivi"
   ],
   [
-    "Genki L1 : XはYです, か, の ; diagnostic",
-    "Nombres, âge, nationalité, métiers ; Anki",
-    "Se présenter, poser des questions",
-    "Exercices L1 + 5 phrases originales"
+    "Genki, leçon 1 · Tester ses acquis sur XはYです, か et の",
+    "Revoir les nombres, l’âge, les nationalités et les métiers avec Anki",
+    "Se présenter et poser des questions",
+    "Faire les exercices de la leçon 1 et créer 5 phrases"
   ],
   [
-    "Genki L2 : これ・それ・あれ, この・その・あの, ここ・そこ・あそこ, も",
-    "Prix, nombres, lecture d’étiquettes",
-    "Jeu de rôle en magasin ; thème/version",
-    "Distinguer démonstratifs objets, lieux et déterminants"
+    "Genki, leçon 2 · Étudier これ・それ・あれ, この・その・あの, ここ・そこ・あそこ et も",
+    "Lire des étiquettes et repérer les prix",
+    "Simuler un achat et traduire dans les deux sens",
+    "Distinguer les démonstratifs pour les objets, les lieux et les noms"
   ],
   [
-    "Genki L3 : verbes en ます, を・に・で, temps, fréquence",
-    "Kanji nombres, temps et argent",
-    "Décrire une journée, proposer une activité",
-    "Conjuguer 10 verbes ; 5 phrases avec particules"
+    "Genki, leçon 3 · Étudier les verbes en ます, を・に・で, le temps et la fréquence",
+    "Lire les kanji des nombres, du temps et de l’argent",
+    "Décrire une journée et proposer une activité",
+    "Conjuguer 10 verbes et écrire 5 phrases avec des particules"
   ],
   [
-    "Genki L3 : consolidation, invitations, ordre des constituants",
-    "25 kanji visés ; premier Tadoku 0",
-    "Rédaction de 30 caractères et dialogue",
-    "Test L1–L3 sans aide ; bilan janvier"
+    "Genki, leçon 3 · Revoir les invitations et l’ordre des mots",
+    "Viser 25 kanji et lire un premier livre Tadoku de niveau 0",
+    "Écrire 30 caractères et jouer un dialogue",
+    "Tester les leçons 1 à 3 sans aide et faire le bilan de janvier"
   ],
   [
-    "Genki L4 : あります・います, localisation, passé",
-    "Kanji de position et jours",
+    "Genki, leçon 4 · Étudier あります・います, la localisation et le passé",
+    "Lire les kanji des positions et des jours",
     "Décrire une pièce et ce qui s’y trouve",
-    "Choisir ある/いる et les particules adaptées"
+    "Choisir entre ある et いる et utiliser les bonnes particules"
   ],
   [
-    "Genki L4 : passé poli, durée, も・と",
-    "Lecture et kanji du chapitre",
+    "Genki, leçon 4 · Revoir le passé poli, la durée, も et と",
+    "Lire le texte et réviser les kanji du chapitre",
     "Raconter un week-end",
-    "Mini-test passé affirmatif/négatif"
+    "Tester les formes affirmative et négative du passé"
   ],
   [
-    "Genki L5 : adjectifs en い et な, 好き, きらい",
-    "Couleurs, goûts et descriptions",
-    "Décrire cinq objets ou personnes",
-    "Conjuguer adjectifs au présent et au passé"
+    "Genki, leçon 5 · Étudier les adjectifs en い et な, 好き et きらい",
+    "Apprendre à décrire les couleurs et les goûts",
+    "Décrire 5 objets ou personnes",
+    "Conjuguer les adjectifs au présent et au passé"
   ],
   [
-    "Genki L5 : adjectifs, ましょう, consolidation",
-    "50 kanji visés ; lecture graduée",
-    "Rédaction de 45 caractères ; comparaison de registres déjà connus",
-    "Test L4–L5 ; bilan février"
+    "Genki, leçon 5 · Consolider les adjectifs et travailler ましょう",
+    "Viser 50 kanji et lire un texte gradué",
+    "Écrire 45 caractères et comparer les registres déjà connus",
+    "Tester les leçons 4 et 5 et faire le bilan de février"
   ],
   [
-    "Genki L6 : forme en て (ichidan, godan, irréguliers)",
-    "Kanji et verbes fréquents",
+    "Genki, leçon 6 · Former le て des verbes ichidan, godan et irréguliers",
+    "Associer les verbes fréquents à leurs kanji",
     "Donner des consignes simples",
     "Conjuguer 20 verbes variés en て"
   ],
   [
-    "Genki L6 : てください, てもいい, てはいけない, から",
-    "Lecture de règles et consignes",
-    "Demander une permission, expliquer une interdiction",
-    "Exercices et dialogue sans modèle"
+    "Genki, leçon 6 · Étudier てください, てもいい, てはいけない et から",
+    "Lire des règles et des consignes",
+    "Demander une permission et expliquer une interdiction",
+    "Faire les exercices et jouer un dialogue sans modèle"
   ],
   [
-    "Genki L7 : ている, descriptions et famille",
-    "Kanji famille et activités",
+    "Genki, leçon 7 · Décrire une personne et ses activités avec ている",
+    "Lire les kanji de la famille et des activités",
     "Décrire une personne et ses habitudes",
-    "Distinguer action en cours et état selon le verbe"
+    "Distinguer une action en cours d’un état selon le verbe"
   ],
   [
-    "Partiels S1 : L1–L7 (du 22 au 28 mars)",
-    "Révision, dictée et lecture",
-    "Oral, écrit environ 60 caractères, thème/version",
-    "Notes par matière et plan de correction"
+    "Passer les partiels du semestre 1 sur les leçons 1 à 7",
+    "Réviser, écrire sous la dictée et lire",
+    "Passer l’oral, écrire environ 60 caractères et traduire dans les deux sens",
+    "Relever les notes par matière et préparer les corrections"
   ],
   [
-    "Correction des partiels ; L7 consolidation",
-    "80 kanji visés ; reprendre les erreurs",
+    "Reprendre les erreurs des partiels et consolider la leçon 7",
+    "Viser 80 kanji et retravailler les erreurs",
     "Réécrire la production corrigée",
-    "Rattrapage ciblé ; bilan mars"
+    "Rattraper les points faibles et faire le bilan de mars"
   ],
   [
-    "Genki L8 : formes courtes, pensée et discours rapporté",
-    "Kanji L8 ; lecture de dialogues",
-    "Passer du poli au neutre ; exprimer une opinion",
+    "Genki, leçon 8 · Étudier les formes courtes et le discours rapporté",
+    "Revoir les kanji de la leçon 8 et lire des dialogues",
+    "Passer du registre poli au neutre et exprimer une opinion",
     "Transformer 10 phrases et justifier le registre"
   ],
   [
-    "Genki L8 : ないでください, の nominalisant, structures du chapitre",
-    "Anki et lecture graduée",
-    "Dire ce qu’on aime faire ; dialogue neutre",
-    "Workbook L8 et mini-test"
+    "Genki, leçon 8 · Étudier ないでください et la nominalisation avec の",
+    "Réviser avec Anki et lire un texte gradué",
+    "Dire ce qu’on aime faire dans un dialogue au registre neutre",
+    "Finir le cahier d’exercices de la leçon 8 et passer un mini-test"
   ],
   [
-    "Genki L9 : passé court, relatives, まだ〜ていません",
-    "Kanji L9, vocabulaire des souvenirs",
+    "Genki, leçon 9 · Étudier le passé court, les relatives et まだ〜ていません",
+    "Revoir les kanji de la leçon 9 et le vocabulaire des souvenirs",
     "Raconter une expérience simple",
-    "Distinguer formes courtes présentes/passées"
+    "Distinguer les formes courtes du présent et du passé"
   ],
   [
-    "Genki L9 : consolidation et justification",
-    "110 kanji visés ; récit gradué",
-    "Rédaction de 80 caractères",
-    "Test L8–L9 et bilan avril"
+    "Genki, leçon 9 · Consolider les acquis et apprendre à se justifier",
+    "Viser 110 kanji et lire un récit gradué",
+    "Écrire un texte de 80 caractères",
+    "Tester les leçons 8 et 9 et faire le bilan d’avril"
   ],
   [
-    "Genki L10 : comparaisons, つもり, なる",
-    "Kanji et vocabulaire voyages",
-    "Comparer deux villes ou loisirs",
+    "Genki, leçon 10 · Étudier les comparaisons, つもり et なる",
+    "Lire les kanji et le vocabulaire du voyage",
+    "Comparer deux villes ou deux loisirs",
     "Utiliser より・ほうが・一番"
   ],
   [
-    "Genki L10 : moyens, déplacements, durée",
-    "Lecture de programme de voyage",
+    "Genki, leçon 10 · Étudier les moyens de transport, les déplacements et la durée",
+    "Lire un programme de voyage",
     "Expliquer un itinéraire et un projet",
-    "Dialogue et traduction courte"
+    "Jouer un dialogue et faire une courte traduction"
   ],
   [
-    "Genki L11 : たい, たり〜たりする, ことがある",
-    "Kanji L11, activités",
-    "Exprimer désirs et expériences",
-    "Produire des phrases sans modèle"
+    "Genki, leçon 11 · Étudier たい, たり〜たりする et ことがある",
+    "Revoir les kanji de la leçon 11 et les activités",
+    "Parler de ses envies et de ses expériences",
+    "Créer des phrases sans modèle"
   ],
   [
-    "Genki L11 : consolidation et particules",
-    "140 kanji visés ; lecture graduée",
-    "Rédaction de 90 caractères",
-    "Test L10–L11 ; bilan mai (compléter début juin si besoin)"
+    "Genki, leçon 11 · Consolider les acquis et revoir les particules",
+    "Viser 140 kanji et lire un texte gradué",
+    "Écrire un texte de 90 caractères",
+    "Tester les leçons 10 et 11 et faire le bilan de mai, à finir début juin si besoin"
   ],
   [
-    "Genki L12 : んです, すぎる, ほうがいい",
-    "Kanji L12 ; vocabulaire santé",
-    "Jeu de rôle chez le médecin",
-    "Expliquer une situation, donner un conseil"
+    "Genki, leçon 12 · Étudier んです, すぎる et ほうがいい",
+    "Lire les kanji de la leçon 12 et le vocabulaire de la santé",
+    "Jouer une consultation chez le médecin",
+    "Expliquer une situation et donner un conseil"
   ],
   [
-    "Genki L12 : ので, なければいけない et consolidation",
-    "Révision du lexique et des formes de Genki I",
-    "Conseils, obligations ; rédaction 100 caractères",
-    "Workbook L12 et diagnostic N5"
+    "Genki, leçon 12 · Consolider ので et なければいけない",
+    "Revoir le vocabulaire et les formes de Genki I",
+    "Donner des conseils, exprimer des obligations et écrire 100 caractères",
+    "Finir le cahier d’exercices de la leçon 12 et évaluer son niveau N5"
   ],
   [
-    "Révisions S1 : Genki I complet",
-    "150 kanji, environ 1 000 mots visés",
-    "Écoute N5, rédaction et oral d’entraînement",
-    "Examen blanc N5 chronométré (format disponible)"
+    "Réviser l’ensemble de Genki I",
+    "Viser 150 kanji et environ 1 000 mots",
+    "Travailler l’écoute N5, la rédaction et l’oral",
+    "Passer un examen blanc N5 chronométré au format disponible"
   ],
   [
-    "Examens S1 (21–27 juin)",
-    "Lecture, kanji et vocabulaire sans aide",
-    "Conversation 5–10 min, rédaction et traduction",
-    "Barème semestriel, correction et décision de passage"
+    "Passer les examens du semestre 1",
+    "Lire et tester les kanji et le vocabulaire sans aide",
+    "Converser 5 à 10 min, rédiger et traduire",
+    "Appliquer le barème, corriger et décider du passage au semestre 2"
   ],
   [
-    "Transition : consolidation et introduction L13",
-    "Revoir les points faibles ; verbes potentiels",
+    "Consolider les acquis et découvrir la leçon 13",
+    "Revoir les points faibles et les verbes au potentiel",
     "Dire ce qu’on sait faire",
-    "Plan de remédiation ; démarrage doux de Genki II"
+    "Planifier les corrections et commencer Genki II en douceur"
   ],
   [
-    "Genki L13 : potentiel, し, そう (apparence), てみる",
-    "Kanji L13 et loisirs",
-    "Parler de capacités et projets",
-    "Conjuguer les potentiels et les employer"
+    "Genki, leçon 13 · Étudier le potentiel, し, そう (apparence) et てみる",
+    "Lire les kanji de la leçon 13 et le vocabulaire des loisirs",
+    "Parler de ses capacités et de ses projets",
+    "Conjuguer les verbes au potentiel et les employer"
   ],
   [
-    "Genki L14 : ほしい, かもしれない, たらどう, don/réception",
-    "Kanji L14 ; objets et cadeaux",
-    "Conseiller un ami, raconter un échange",
+    "Genki, leçon 14 · Étudier ほしい, かもしれない, たらどう et les verbes pour donner et recevoir",
+    "Revoir les kanji de la leçon 14, les objets et les cadeaux",
+    "Conseiller un ami et raconter un échange",
     "Distinguer あげる・くれる・もらう"
   ],
   [
-    "Genki L14 : consolidation ; しか・も ; lecture",
-    "Révision du lexique ; livre gradué",
-    "Expliquer ses souhaits et incertitudes",
-    "Workbook L13–L14"
+    "Genki, leçon 14 · Consolider しか et も par la lecture",
+    "Revoir le lexique et lire un livre gradué",
+    "Expliquer ses souhaits et ses incertitudes",
+    "Finir les exercices des leçons 13 et 14"
   ],
   [
-    "Genki L15 : volitif, intention, ておく, propositions relatives",
-    "190 kanji visés ; lecture de descriptions",
-    "Décrire des plans ; rédaction 130 caractères",
-    "Test L13–L15 et bilan juillet"
+    "Genki, leçon 15 · Étudier le volitif, l’intention, ておく et les relatives",
+    "Viser 190 kanji et lire des descriptions",
+    "Décrire ses projets en 130 caractères",
+    "Tester les leçons 13 à 15 et faire le bilan de juillet"
   ],
   [
-    "Vacances : semaine légère (2 août)",
-    "Anki, lecture plaisir",
-    "Immersion libre ; anime avec sous-titres japonais si accessible",
-    "Révisions maintenues ; aucun nouveau chapitre obligatoire"
+    "Garder une semaine de vacances légère",
+    "Réviser avec Anki et lire pour le plaisir",
+    "Choisir une activité libre, par exemple un anime sous-titré en japonais",
+    "Maintenir les révisions sans nouveau chapitre obligatoire"
   ],
   [
-    "Genki L16 : てあげる・てくれる・てもらう, demande polie",
-    "Kanji L16 ; services",
+    "Genki, leçon 16 · Étudier てあげる・てくれる・てもらう et les demandes polies",
+    "Revoir les kanji de la leçon 16 et le vocabulaire des services",
     "Demander un service et remercier",
-    "Jeux de rôle et exercices"
+    "Faire les exercices et jouer des situations concrètes"
   ],
   [
-    "Genki L16 : といい, 時, excuses",
-    "Lecture de récit simple",
-    "Raconter un incident, s’excuser",
-    "Workbook L16 et traduction"
+    "Genki, leçon 16 · Étudier といい, 時 et les excuses",
+    "Lire un récit simple",
+    "Raconter un incident et s’excuser",
+    "Faire les exercices de la leçon 16 et une traduction"
   ],
   [
-    "Genki L17 : ouï-dire, って, たら, なくてもいい, みたい",
-    "220 kanji visés ; récit gradué",
-    "Rapporter une information ; rédaction 160 caractères",
-    "Distinguer apparence et ouï-dire ; bilan août"
+    "Genki, leçon 17 · Étudier le ouï-dire, って, たら, なくてもいい et みたい",
+    "Viser 220 kanji et lire un récit gradué",
+    "Rapporter une information et écrire 160 caractères",
+    "Distinguer apparence et ouï-dire et faire le bilan d’août"
   ],
   [
-    "Genki L17 : 前に, てから et révisions",
-    "Lecture et kanji L17",
+    "Genki, leçon 17 · Revoir 前に et てから",
+    "Lire et revoir les kanji de la leçon 17",
     "Raconter une suite d’événements",
-    "Mini-test L16–L17"
+    "Tester les leçons 16 et 17"
   ],
   [
-    "Genki L18 : transitifs/intransitifs, てしまう, と conditionnel",
-    "Kanji L18 ; paires verbales",
+    "Genki, leçon 18 · Étudier les verbes transitifs et intransitifs, てしまう et le と conditionnel",
+    "Réviser les kanji de la leçon 18 et les paires de verbes",
     "Décrire un changement ou un incident",
-    "Employer les paires et particules correctes"
+    "Employer les bonnes paires de verbes et les bonnes particules"
   ],
   [
-    "Genki L18 : ながら, ばよかった ; Genki L19 introduction honorifiques",
-    "Lecture et lexique des registres",
-    "Exprimer le regret et remercier",
-    "Test L18 et premières transformations honorifiques"
+    "Genki, leçons 18 et 19 · Étudier ながら et ばよかった, puis découvrir les honorifiques",
+    "Lire et repérer les registres de langue",
+    "Exprimer un regret et remercier",
+    "Tester la leçon 18 et transformer des phrases au registre honorifique"
   ],
   [
-    "Partiels S2 (20–26 septembre) : L13–L18 et L19 si étudiée",
-    "Révisions, lecture, compréhension orale",
-    "Rédaction 200 caractères, oral 8–10 min",
-    "Évaluation intermédiaire et correction"
+    "Passer les partiels sur les leçons 13 à 18 et la 19 si elle a été étudiée",
+    "Réviser la lecture et la compréhension orale",
+    "Écrire 200 caractères et parler 8 à 10 min",
+    "Évaluer les acquis et corriger les épreuves"
   ],
   [
-    "Genki L19 : honorifiques, てくれてありがとう, てよかった, はず",
-    "260 kanji visés ; bilan septembre",
-    "Dialogue avec un supérieur",
-    "Identifier le registre approprié, workbook L19"
+    "Genki, leçon 19 · Étudier les honorifiques, てくれてありがとう, てよかった et はず",
+    "Viser 260 kanji et faire le bilan de septembre",
+    "Jouer un dialogue avec un supérieur",
+    "Choisir le registre adapté et finir les exercices de la leçon 19"
   ],
   [
-    "Genki L20 : formes humbles, お〜する, ないで",
-    "Kanji L20 ; japonais du travail",
-    "Jeu de rôle téléphonique formel",
-    "Distinguer honorifique et humble"
+    "Genki, leçon 20 · Étudier les formes humbles, お〜する et ないで",
+    "Revoir les kanji de la leçon 20 et le japonais du travail",
+    "Simuler un appel formel",
+    "Distinguer les formes honorifiques et humbles"
   ],
   [
-    "Genki L20 : かどうか, という, やすい・にくい",
-    "Lecture de documents courts",
+    "Genki, leçon 20 · Étudier かどうか, という et やすい・にくい",
+    "Lire des documents courts",
     "Expliquer son métier simplement",
-    "Workbook L20, thème/version"
+    "Faire les exercices de la leçon 20 et traduire dans les deux sens"
   ],
   [
-    "Genki L21 : passif, てある",
-    "Kanji L21 ; lecture de petits récits",
+    "Genki, leçon 21 · Étudier le passif et てある",
+    "Revoir les kanji de la leçon 21 et lire de petits récits",
     "Raconter un incident au passif",
-    "Conjuguer le passif et distinguer てある/ている"
+    "Conjuguer le passif et distinguer てある de ている"
   ],
   [
-    "Genki L21 : 間に, adjectif + する, てほしい",
-    "300 kanji visés ; texte adapté NHK Easy",
-    "Rédaction 230 caractères",
-    "Test L19–L21, bilan octobre"
+    "Genki, leçon 21 · Étudier 間に, les adjectifs avec する et てほしい",
+    "Viser 300 kanji et lire un texte adapté de NHK Easy",
+    "Écrire un texte de 230 caractères",
+    "Tester les leçons 19 à 21 et faire le bilan d’octobre"
   ],
   [
-    "Genki L22 : causatif, なさい, ば, のに",
-    "Kanji L22 ; règles et obligations",
-    "Raconter une consigne ou une contrainte",
-    "Conjuguer le causatif et comparer au passif"
+    "Genki, leçon 22 · Étudier le causatif, なさい, ば et のに",
+    "Revoir les kanji de la leçon 22, les règles et les obligations",
+    "Rapporter une consigne ou une contrainte",
+    "Conjuguer le causatif et le comparer au passif"
   ],
   [
-    "Genki L22 : structures restantes, consolidation",
-    "Lecture et révision des paires verbales",
+    "Genki, leçon 22 · Finir les structures de la leçon et consolider les acquis",
+    "Lire et revoir les paires de verbes",
     "Exprimer une condition et un contraste",
-    "Workbook L22 et thème/version"
+    "Faire les exercices de la leçon 22 et traduire dans les deux sens"
   ],
   [
-    "Genki L23 : causatif-passif, ても, ことにする, まで, 方",
-    "Kanji L23 ; complément à Genki",
+    "Genki, leçon 23 · Étudier le causatif-passif, ても, ことにする, まで et 方",
+    "Revoir les kanji de la leçon 23 et les caractères complémentaires",
     "Exprimer une décision et raconter une expérience",
-    "Exercices L23 et test des formes complexes"
+    "Faire les exercices de la leçon 23 et tester les formes complexes"
   ],
   [
-    "Consolidation Genki II ; premier blanc N4",
-    "330 kanji visés ; lecture et vocabulaire",
-    "Rédaction 260 caractères ; écoute chronométrée",
-    "Blanc N4 et diagnostic détaillé"
+    "Consolider Genki II et passer un premier examen blanc N4",
+    "Viser 330 kanji et revoir la lecture et le vocabulaire",
+    "Écrire 260 caractères et travailler l’écoute chronométrée",
+    "Analyser en détail les résultats du blanc N4"
   ],
   [
-    "Semaine légère : remédiation ciblée L19–L23",
-    "Anki et lecture adaptée",
-    "Mini-dialogue et reprise des erreurs",
-    "Bilan novembre ; pas d’inscription JLPT requise"
+    "Alléger la semaine et cibler les difficultés des leçons 19 à 23",
+    "Réviser avec Anki et lire un texte adapté",
+    "Jouer un mini-dialogue et corriger les erreurs",
+    "Faire le bilan de novembre, sans obligation d’inscription au JLPT"
   ],
   [
-    "Révisions annuelles : grammaire, kanji et vocabulaire",
-    "Deuxième entraînement N4 ou sections faibles",
-    "Rédaction 300 caractères et préparation d’exposé",
-    "Corriger les points faibles avant examen"
+    "Réviser la grammaire, les kanji et le vocabulaire de l’année",
+    "Faire un deuxième entraînement N4 ou cibler les sections fragiles",
+    "Écrire 300 caractères et préparer un exposé",
+    "Corriger les points faibles avant l’examen"
   ],
   [
-    "Examens S2 (13–19 décembre)",
-    "Épreuves sans aide, lecture et écoute",
-    "Conversation 10–15 min, exposé 5 min, rédaction 300 caractères",
-    "Validation annuelle selon barème ; enregistrer l’oral"
+    "Passer les examens du semestre 2",
+    "Passer les épreuves de lecture et d’écoute sans aide",
+    "Converser 10 à 15 min, faire un exposé de 5 min et écrire 300 caractères",
+    "Appliquer le barème annuel et enregistrer l’oral"
   ],
   [
-    "Vacances : semaine légère",
-    "Lecture plaisir et révision",
-    "Immersion libre, dialogue facultatif avec Hakai",
-    "Conserver le contact avec la langue"
+    "Alléger le travail pendant les vacances",
+    "Lire pour le plaisir et réviser",
+    "Choisir une activité en japonais ou dialoguer avec Hakai si souhaité",
+    "Garder le contact avec la langue"
   ],
   [
-    "Bilan annuel (27–31 décembre)",
-    "350 kanji, 2 000 mots visés ; inventaire réel",
-    "Comparer les enregistrements et productions de janvier et décembre",
-    "Rapport de compétences, remédiation et proposition L2/N3 2028"
+    "Faire le point sur les acquis de l’année",
+    "Comparer les acquis aux cibles de 350 kanji et 2 000 mots",
+    "Comparer les enregistrements et les productions de janvier et décembre",
+    "Rédiger le bilan, cibler les lacunes et proposer un parcours L2/N3 pour 2028"
   ]
+];
+export const topics = [
+  "Découvrir les hiragana",
+  "Découvrir les variantes des kana",
+  "Maîtriser les kana",
+  "Saluer et se présenter",
+  "Garder le rythme en vacances",
+  "Préparer la rentrée",
+  "Faire connaissance",
+  "Faire des achats",
+  "Décrire sa journée",
+  "Proposer une sortie",
+  "Situer objets et personnes",
+  "Raconter son week-end",
+  "Décrire ses goûts",
+  "Inviter et décrire",
+  "Former les verbes en て",
+  "Demander la permission",
+  "Présenter sa famille",
+  "Passer les premiers partiels",
+  "Corriger les partiels",
+  "Donner son avis",
+  "Parler de ses loisirs",
+  "Raconter un souvenir",
+  "Justifier ses choix",
+  "Comparer deux villes",
+  "Expliquer un itinéraire",
+  "Exprimer ses envies",
+  "Préciser ses activités",
+  "Donner un conseil",
+  "Exprimer une obligation",
+  "Préparer le niveau N5",
+  "Valider le premier semestre",
+  "Passer à Genki II",
+  "Parler de ses capacités",
+  "Offrir et recevoir",
+  "Exprimer ses souhaits",
+  "Décrire ses projets",
+  "Lire pour le plaisir",
+  "Demander un service",
+  "Présenter ses excuses",
+  "Rapporter une information",
+  "Ordonner un récit",
+  "Décrire un changement",
+  "Exprimer un regret",
+  "Passer les seconds partiels",
+  "Parler à un supérieur",
+  "Téléphoner au travail",
+  "Expliquer son métier",
+  "Raconter au passif",
+  "Formuler une demande",
+  "Donner une consigne",
+  "Exprimer une condition",
+  "Annoncer une décision",
+  "Évaluer son niveau N4",
+  "Reprendre les difficultés",
+  "Préparer les examens",
+  "Valider le second semestre",
+  "Pratiquer en vacances",
+  "Faire le bilan annuel"
 ];
 export const months = [
   [

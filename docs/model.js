@@ -11,21 +11,24 @@ export const phase = w => w <= 6 ? 'Pré-rentrée' :
     w <= 58                      ? 'Semestre 2' :
                                    'Prolongation';
 export const pad = n => String(n).padStart(2, '0');
-export const range = (w, year = true) => {
+export const range = (w, year = true, month = 'long') => {
   const a = dateAt(w), b = dateAt(w, w === 58 ? 4 : 6);
-  const first = fmt(a, {day: 'numeric', ...(a.getUTCMonth() !== b.getUTCMonth() ? {month: 'long'} : {})});
-  return first + ' – ' + fmt(b, {day: 'numeric', month: 'long', ...(year ? {year: 'numeric'} : {})});
+  const first = fmt(a, {day: 'numeric', ...(a.getUTCMonth() !== b.getUTCMonth() ? {month} : {})});
+  return first + ' – ' + fmt(b, {day: 'numeric', month, ...(year ? {year: 'numeric'} : {})});
 };
-export const labels = ['Cours & grammaire', 'Kanji & lecture', 'Oral & écrit', 'Validation spécifique'];
+export const labels = ['Cours et grammaire', 'Kanji et lecture', 'Pratique orale et écrite', 'Validation'];
 const recurring = [
-  ['Grammaire', 'Exercices Genki, analyse et transformation de 3 à 5 phrases, tableau de conjugaison.'],
+  ['Grammaire', 'Faire les exercices Genki, transformer 3 à 5 phrases après analyse et compléter le tableau de conjugaison.'],
   ['Lecture', 'Lire un texte adapté, répondre aux questions et relire sans traduire mot à mot.'],
   ['Écriture', 'Rédiger et corriger un texte, puis travailler le thème et la version.'],
   ['Oral', 'Écouter sans transcription, répondre aux questions et dialoguer avec Hakai.'],
   ['Évaluation', 'Passer un mini-test sans aide, le corriger et relever les points faibles.']
 ];
 export const items = weeks.flatMap((row, i) => {
-  const w = i + 1, specific = row.map((text, k) => ({id: w + '-' + k, w, k, text, label: labels[k]}));
+  const w = i + 1;
+  const specific = row.map((text, k) => ({
+    id: w + '-' + k, w, k, text, label: k === 1 && w <= 3 ? 'Lecture et écriture' : labels[k]
+  }));
   if (w < 7 || [18, 30, 31, 32, 37, 44, 53, 54, 55, 56, 57, 58].includes(w)) return specific;
   return specific.concat(recurring.map(
       ([label, text], j) => ({id: w + '-' + (j + 4), w, k: j + 4, label: 'TD · ' + label, text})));
@@ -76,7 +79,3 @@ export const rhythm = [
   ['Vendredi', 'Rédaction et traduction', 45], ['Samedi', 'Conversation vocale avec Hakai', 30],
   ['Dimanche', 'Évaluation et consolidation', 30]
 ];
-export function taskText(s, t) {
-  if (due(s, t) === t.w) return t.text;
-  return t.text.replace(/\s*\((?:du )?\d+\s*(?:–|au)\s*\d+ [^)]*\)/g, '');
-}

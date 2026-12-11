@@ -1,7 +1,7 @@
-import {months, weeks} from './data.js';
+import {months, topics, weeks} from './data.js';
 import {icon} from './icons.js';
 import {decks, shuffle, studyCards} from './kana.js';
-import {current, dateAt, doneWeek, due, fixed, fmt, items, lastWeek, milestones, pad, phase, planMove, range, rhythm, taskText, today, weekItems} from './model.js';
+import {current, dateAt, doneWeek, due, fixed, fmt, items, lastWeek, milestones, pad, phase, planMove, range, rhythm, today, weekItems} from './model.js';
 
 const $ = s => document.querySelector(s), key = 'objectif-jap-v1';
 const empty = () => ({done: {}, moves: {}, notes: {}, known: {}, knownReverse: {}});
@@ -25,22 +25,17 @@ function save() {
   }
 }
 const views = {
-  semaine: ['Tableau de bord', 'dashboard'],
+  semaine: ['Ma semaine', 'calendar'],
   programme: ['Programme', 'book'],
   jalons: ['Échéances', 'flag'],
   cartes: ['Flashcards', 'cards'],
-  notes: ['Carnet de notes', 'notes']
+  notes: ['Notes', 'notes']
 };
-let w = Math.min(current, lastWeek(state)), view, tab = 'objectifs', programFilter = 'Tous',
+let w = Math.min(current, lastWeek(state)), view, tab = 'objectifs', programMonth,
     programMode = 'semaines', deck = 'hiragana', group = 'Base', reverse = false, session = null;
 const navLink = id => '<a href="#' + id + '" data-nav="' + id + '">' + icon(views[id][1]) + '<span>' +
     views[id][0] + '</span></a>';
-$('#nav').innerHTML = '<div class="navlabel">Mon parcours</div>' +
-    ['semaine', 'programme', 'jalons'].map(navLink).join('') +
-    '<div class="navlabel second">Outils d’étude</div>' + ['cartes', 'notes'].map(navLink).join('');
-$('#menu').innerHTML = icon('menu');
-$('#today').innerHTML =
-    icon('calendar', 16) + fmt(today, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+$('#nav').innerHTML = Object.keys(views).map(navLink).join('');
 const button = (act, html, cls = 'btn') =>
     '<button type="button" class="' + cls + '" data-act="' + act + '">' + html + '</button>';
 const actionIcon = (act, name, label, disabled = false) =>
@@ -55,16 +50,20 @@ function toast(msg) {
   clearTimeout(toast.timer);
   toast.timer = setTimeout(() => el.classList.remove('show'), 2400);
 }
-function selector() {
+function selector(dates = false) {
+  const title = dates ? `<span class="full-date">${range(w)}</span><span class="short-date">${range(w, true, 'short')}</span>` :
+                        'Semaine ' + pad(w);
   return '<div class="weeknav">' + actionIcon('prev', 'left', 'Semaine précédente', w === 1) +
+      '<span class="weekchoice">' + title + icon('down', 16) +
       '<select id="weekpick" aria-label="Choisir la semaine">' +
       Array
           .from(
               {length: lastWeek(state)},
               (_, i) => '<option value="' + (i + 1) + '" ' + (i + 1 === w ? 'selected' : '') + '>Semaine ' +
-                  pad(i + 1) + '</option>')
+                  pad(i + 1) + ' · ' + range(i + 1) + '</option>')
           .join('') +
-      '</select>' + actionIcon('next', 'right', 'Semaine suivante', w === lastWeek(state)) + '</div>';
+      '</select></span>' + actionIcon('next', 'right', 'Semaine suivante', w === lastWeek(state)) +
+      (w !== current && current <= lastWeek(state) ? actionIcon('now', 'calendar', 'Revenir à cette semaine') : '') + '</div>';
 }
 function changeWeek(n) {
   w = Math.min(Math.max(1, n), lastWeek(state));
@@ -92,7 +91,7 @@ function rows(list) {
         return '<div class="task ' + (checked ? 'done' : '') + '"><label><input type="checkbox" data-task="' +
             t.id + '" ' + (checked ? 'checked' : '') + '><span class="box">' + icon('check', 14) +
             '</span><span class="taskcopy"><strong>' + esc(t.label) + '</strong><span>' +
-            esc(taskText(state, t)) + '</span>' +
+            esc(t.text) + '</span>' +
             (moved ? '<small>Reporté depuis S' + pad(t.w) + '</small>' : '') + '</span></label>' +
             (t.id !== fixed && !checked ? actionIcon('move:' + t.id, 'move', 'Reporter cet objectif') : '') +
             '</div>';
@@ -100,7 +99,7 @@ function rows(list) {
       .join('');
 }
 function rhythmPanel() {
-  return '<p class="brief">Semaine type · 10 min de révision quotidienne incluses.</p>' +
+  return '<p class="brief">Semaine type de 5 h 55, dont 10 min de révision par jour.</p>' +
       rhythm
           .map(
               ([d, a, m]) => '<div class="rhythm"><b>' + d + '</b><span>' + a + '</span><strong>' + (m + 10) +
@@ -108,74 +107,125 @@ function rhythmPanel() {
           .join('') +
       '<p class="footnote">En semaine chargée, le programme prévoit un minimum de 15 min par jour ou du repos selon la fatigue.</p>';
 }
+function objectives(list, n) {
+  const practice = list.filter(t => t.k >= 4);
+  if (!practice.length) return rows(list);
+  const study = list.filter(t => t.k < 3);
+  const test = list.filter(t => t.k === 3);
+  return (study.length ? rows(study) : '') +
+      `<details class="practice-list" id="practice-${n}"><summary>Travaux dirigés
+        <span>${completed(practice)} / ${practice.length}</span>${icon('down')}</summary>
+        ${rows(practice)}</details>` + (test.length ? rows(test) : '');
+}
+const completed = list => list.filter(t => state.done[t.id]).length;
+function topic(n, list) {
+  if (!list.length) return 'Semaine disponible';
+  if (list.some(t => t.w === n)) return topics[n - 1];
+  return list.every(t => t.w === list[0].w) ? topics[list[0].w - 1] : 'Objectifs reportés';
+}
+function progress(count, total, label) {
+  return `<div class="progress"><span>${count} / ${total}${label}</span>
+    <progress aria-label="${label || 'Objectifs validés'}" value="${count}" max="${total || 1}"></progress></div>`;
+}
 function examCard(e) {
-  if (!e)
-    return '<article class="panel sidecard"><h2>Échéances</h2><p>Aucune prochaine échéance.</p></article>';
-  return '<article class="panel sidecard"><div class="cardlabel">' + icon('flag', 17) +
-      ' Prochaine échéance</div><div class="eventsummary"><div class="dateblock"><b>' +
-      fmt(e.date, {day: '2-digit'}) + '</b><span>' + fmt(e.date, {month: 'short'}).replace('.', '') +
-      '</span></div><div><h3>' + e.title + '</h3><p>' + (e.exact ? 'Dimanche à 10 h' : range(e.w, false)) +
-      '</p></div></div><a class="textlink" href="#jalons">Voir les échéances ' + icon('right', 15) +
-      '</a></article>';
+  return `<a class="sidecard" href="#jalons">
+    <div class="cardlabel">${icon('flag')} Prochaine échéance ${icon('arrow')}</div>
+    ${e ? `<div class="eventsummary">
+      <div class="dateblock"><b>${fmt(e.date, {day: '2-digit'})}</b>
+      <span>${fmt(e.date, {month: 'short'}).replace('.', '')}</span></div>
+      <div><h2>${e.title}</h2><p>${e.exact ? 'Dimanche à 10 h' : range(e.w, false)}</p></div>
+    </div>` : '<p>Aucune échéance à venir.</p>'}
+  </a>`;
 }
 function dashboard() {
-  const list = weekItems(state, w), count = list.filter(t => state.done[t.id]).length,
-        annual = weeks.filter((_, i) => doneWeek(state, i + 1)).length;
+  const list = weekItems(state, w);
   const event = milestones(state).find(e => !e.done && e.end >= today);
-  return '<div class="sectionheading"><h1>Tableau de bord</h1>' + selector() +
-      '</div><section class="hero"><div class="hero-content"><div class="pill">' + phase(w) + '</div><h2>Semaine ' +
-      pad(w) + '</h2><p>' + icon('calendar') + range(w) + '</p></div></section>' +
-      '<div class="metrics"><article><div class="metriclabel">' + icon('goal') +
-      'Objectifs validés</div><div class="value">' + count + ' <small>/ ' + list.length +
-      '</small></div><div class="meter"><i style="width:' + (list.length ? count / list.length * 100 : 0) +
-      '%"></i></div></article><article><div class="metriclabel">' + icon('clock') +
-      'Rythme de référence</div><div class="value">5<span> h </span>55</div><small>par semaine type</small></article><article><div class="metriclabel">' +
-      icon('graph') + 'Parcours annuel</div><div class="value">' + annual +
-      ' <small>/ 58</small></div><small>semaines validées</small></article></div>' +
-      '<div class="dashgrid"><section class="panel work"><header class="panelhead"><h2>Ma feuille de route</h2><span class="weekbadge">S' +
-      pad(w) + '</span></header><div class="tabs">' +
-      ['objectifs', 'rythme', 'note']
-          .map((t, i) => button('tab:' + t, ['Objectifs', 'Rythme', 'Note'][i], tab === t ? 'active' : ''))
-          .join('') +
-      '</div><div class="tabbody">' +
-      (tab === 'objectifs'  ? rows(list) :
-           tab === 'rythme' ? rhythmPanel() :
-                              noteBox()) +
-      '</div></section><div class="asidecards">' + examCard(event) +
-      '<article class="flashpromo"><div class="cardlabel">' + icon('cards', 17) +
-      ' Révision</div><div class="cardart" aria-hidden="true"><i>ア</i><b>あ</b></div><h2>Flashcards kana</h2><p>Hiragana & katakana</p><a class="btn primary" href="#cartes">Réviser les kana ' +
-      icon('right', 15) + '</a></article></div></div>';
+  return `<section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">${phase(w)} <span></span> Semaine ${pad(w)}</div>
+        <h1>${esc(topic(w, list))}</h1>
+        ${selector(true)}
+      </div>
+    </section>
+    <div class="dashgrid">
+      <section class="work">
+        <header class="panelhead">
+          <div class="tabs">${['objectifs', 'rythme', 'note'].map((t, i) =>
+              button('tab:' + t, ['Objectifs', 'Planning', 'Notes'][i], tab === t ? 'active' : '')).join('')}</div>
+          ${tab === 'objectifs' ? progress(completed(list), list.length, '') : ''}
+        </header>
+        <div class="tabbody">${tab === 'objectifs' ? objectives(list, w) : tab === 'rythme' ? rhythmPanel() : noteBox()}</div>
+      </section>
+      <aside class="asidecards">
+        ${examCard(event)}
+        <article class="flashpromo">
+          <div class="cardart" aria-hidden="true" lang="ja"><i>ア</i><b>あ</b></div>
+          <h2>Flashcards</h2><p>Hiragana et katakana</p>
+          <a class="btn primary" href="#cartes">Réviser les kana ${icon('arrow', 16)}</a>
+        </article>
+      </aside>
+    </div>`;
+}
+
+// The first target covers the full introductory period, including the two November weeks.
+const monthOf = n => n <= 6 ? 0 : n > weeks.length ? months.length : dateAt(n).getUTCMonth() + 1;
+const monthName = i => i === 0 ? 'Nov. – déc. 2026' : i === months.length ? 'Prolongation' :
+    fmt(new Date(Date.UTC(2027, i - 1)), {month: 'long', year: 'numeric'}).replace(/^./, c => c.toUpperCase());
+const goals = [
+  'Lire les kana et se présenter', 'Échanger au quotidien', 'Décrire et raconter',
+  'Donner des consignes', 'Exprimer une opinion', 'Parler de voyages',
+  'Consolider le niveau N5', 'Parler de ses projets', 'Interagir au quotidien',
+  'Adapter son registre', 'Communiquer au travail', 'Préparer le niveau N4',
+  'Faire le bilan de l’année', 'Reprendre les objectifs reportés'
+];
+function showWeek(n) {
+  const list = weekItems(state, n);
+  return `<details id="week-${n}" ${n === current ? 'class="current"' : ''}>
+    <summary><span class="weeknumber">S${pad(n)}</span>
+      <span>${esc(topic(n, list))}<small>${range(n, false)}${n === current ? ' · En cours' : ''}${n === 32 ? ' · Transition' : ''}</small></span>
+      <em>${completed(list)}/${list.length}</em></summary>
+    <div class="detailbody">${objectives(list, n)}
+      ${button('openweek:' + n, 'Ouvrir la semaine ' + icon('arrow', 16), 'textlink')}
+    </div></details>`;
 }
 function programme() {
-  const options = ['Tous', 'Pré-rentrée', 'Semestre 1', 'Transition', 'Semestre 2', 'Prolongation'];
-  return heading('Programme', 'De la pré-rentrée au bilan annuel, retrouve les objectifs de chaque étape.') +
-      '<div class="toolrow"><div class="seg">' +
-      button('pm:semaines', 'Semaines', programMode === 'semaines' ? 'active' : '') +
-      button('pm:mensuel', 'Cibles mensuelles', programMode === 'mensuel' ? 'active' : '') +
-      '</div><a class="btn" href="reference.html">' + icon('book') + ' Référentiel complet</a></div>' +
-      (programMode === 'mensuel' ?
-           '<section class="panel table-wrap"><table><thead><tr><th>Mois</th><th>Étape</th><th>Kanji</th><th>Mots</th><th>Rédaction (car.)</th></tr></thead><tbody>' +
-               months.map(row => '<tr>' + row.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>')
-                   .join('') +
-               '</tbody></table></section>' :
-           '<label class="filter">' + icon('filter') + ' Période <select id="phase">' +
-               options.filter(p => p !== 'Prolongation' || lastWeek(state) > 58)
-                   .map(p => '<option ' + (p === programFilter ? 'selected' : '') + '>' + p + '</option>')
-                   .join('') +
-               '</select></label><div class="panel weeks">' +
-               Array.from({length: lastWeek(state)}, (_, i) => i + 1)
-                   .filter(n => programFilter === 'Tous' || phase(n) === programFilter)
-                   .map(n => {
-                     const list = weekItems(state, n), c = list.filter(t => state.done[t.id]).length;
-                     return '<details><summary><span class="weeknumber">S' + pad(n) + '</span><span><b>' +
-                         esc(list.length ? taskText(state, list[0]) : 'Semaine disponible') + '</b><small>' +
-                         range(n) + ' · ' + phase(n) + '</small></span><em>' + c + '/' + list.length +
-                         '</em></summary><div class="detailbody">' + rows(list) +
-                         '<button class="btn" data-act="openweek:' + n +
-                         '">Ouvrir cette semaine</button></div></details>';
-                   })
-                   .join('') +
-               '</div>');
+  const annual = weeks.filter((_, i) => doneWeek(state, i + 1)).length;
+  const periods = Array.from({length: monthOf(lastWeek(state)) + 1}, (_, i) => i);
+  const index = Math.min(programMonth, periods.length - 1);
+  const target = months[index];
+  const stage = target?.[1].replace(/^L(\d+)–L(\d+)/, 'Leçons $1 à $2').replace(/^L12 /, 'Leçon 12 ');
+  const numbers = Array.from({length: lastWeek(state)}, (_, i) => i + 1).filter(n => monthOf(n) === index);
+  const groups = {0: 'Pré-rentrée', 1: 'Semestre 1 · Genki I', 7: 'Semestre 2 · Genki II', 13: 'Après le bilan'};
+  return `<div class="toolrow">
+      ${heading('Programme', '58 semaines pour viser le niveau N4.')}
+      ${progress(annual, weeks.length, ' semaines validées')}
+    </div>
+    <div class="toolrow">
+      <div class="tabs">${button('pm:semaines', 'Par mois', programMode === 'semaines' ? 'active' : '')}
+        ${button('pm:mensuel', 'Vue annuelle', programMode === 'mensuel' ? 'active' : '')}</div>
+      <a class="textlink" href="reference.html">${icon('book')} Référentiel complet</a>
+    </div>
+    ${programMode === 'mensuel' ? annualTargets() : `
+    <div class="program">
+      <nav class="months" aria-label="Mois du programme">
+        ${periods.map(i => (groups[i] ? `<h2>${groups[i]}</h2>` : '') +
+            button('month:' + i, monthName(i), i === index ? 'active' : '')).join('')}
+      </nav>
+      <select id="month" aria-label="Mois du programme">${periods.map(i =>
+          `<option value="${i}" ${i === index ? 'selected' : ''}>${monthName(i)}</option>`).join('')}</select>
+      <section>
+        <div class="eyebrow">${phase(numbers[0])}${index && stage ? ' · ' + esc(stage) : ''}</div>
+        <h2>${goals[index]}</h2>
+        ${target ? `<p>Fin du mois · ${target[2]} kanji · ${index ? target[3] + ' mots' : 'Bilan de vocabulaire'} · Rédaction de ${target[4]} caractères</p>` : ''}
+        <div class="weeks">${numbers.map(showWeek).join('')}</div>
+      </section>
+    </div>`}`;
+}
+function annualTargets() {
+  return `<p class="brief">Les cibles de kanji et de vocabulaire se cumulent. La rédaction indique la longueur d’un texte en caractères.</p>
+    <div class="targets table-wrap"><table><thead><tr><th>Période</th><th>Étape</th><th>Kanji</th><th>Mots</th><th>Rédaction</th></tr></thead>
+    <tbody>${months.map((row, i) => `<tr><th scope="row">${button('month:' + i, monthName(i), 'textlink')}</th>
+      ${row.slice(1).map((c, j) => `<td data-label="${['Étape', 'Kanji', 'Mots', 'Rédaction'][j]}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 function eventsPage() {
   return heading('Échéances', 'Les examens, entraînements et bilans de ton parcours.') +
@@ -272,7 +322,6 @@ function cardsPage() {
       button('start', 'Commencer la révision', 'btn primary') + '</section>';
 }
 function render() {
-  $('#crumb').textContent = views[view][0];
   document.title = views[view][0] + ' · Objectif Jap';
   document.querySelectorAll('[data-nav]').forEach(a => {
     if (a.dataset.nav === view)
@@ -282,10 +331,8 @@ function render() {
   });
   $('#main').innerHTML =
       ({semaine: dashboard, programme, jalons: eventsPage, cartes: cardsPage, notes: notesPage})[view]();
-}
-function closeMenu() {
-  document.body.classList.remove('menuopen');
-  $('#menu').setAttribute('aria-expanded', 'false');
+  document.querySelectorAll('.tabs button, .seg button, .months button').forEach(el =>
+      el.setAttribute('aria-pressed', String(el.classList.contains('active'))));
 }
 function route() {
   const [page, week] = location.hash.slice(1).split('/');
@@ -293,9 +340,20 @@ function route() {
   if ((view === 'semaine' || view === 'notes') && Number.isInteger(+week) && +week >= 1 &&
       +week <= lastWeek(state))
     w = +week;
-  closeMenu();
+  if (view === 'programme') {
+    programMode = 'semaines';
+    programMonth = monthOf(w);
+  }
   render();
   window.scrollTo(0, 0);
+}
+function refreshTasks() {
+  const expanded = [...document.querySelectorAll('details[open]')].map(d => d.id);
+  render();
+  for (const id of expanded) {
+    const details = document.getElementById(id);
+    if (details) details.open = true;
+  }
 }
 function report(id) {
   const t = items.find(t => t.id === id), from = due(state, t);
@@ -327,7 +385,7 @@ function report(id) {
     Object.assign(state.moves, Object.fromEntries(changes()));
     const saved = save();
     $('#dialog').close();
-    render();
+    refreshTasks();
     if (saved) toast('Report enregistré pour la semaine ' + pad(n));
   };
 }
@@ -344,8 +402,13 @@ document.addEventListener('click', e => {
     $('#dialog').close();
     return;
   }
+  if (act === 'now') {
+    changeWeek(current);
+    return;
+  }
   if (act === 'prev' || act === 'next') {
     changeWeek(w + (act === 'prev' ? -1 : 1));
+    document.querySelector('[data-act="' + act + '"]').focus({preventScroll: true});
     return;
   }
   if (act === 'openweek') {
@@ -382,6 +445,11 @@ document.addEventListener('click', e => {
   }
   if (act === 'tab') tab = arg;
   if (act === 'pm') programMode = arg;
+  if (act === 'month') {
+    if (programMode === 'mensuel') window.scrollTo(0, 0);
+    programMonth = +arg;
+    programMode = 'semaines';
+  }
   if (act === 'template') {
     const v = $('#notetext');
     v.value += (v.value.trim() ? '\n\n' : '') + journal;
@@ -407,6 +475,9 @@ document.addEventListener('click', e => {
     save();
   }
   render();
+  if (['tab', 'pm', 'month'].includes(act)) {
+    document.querySelector('[data-act="' + el.dataset.act + '"]')?.focus({preventScroll: true});
+  }
 });
 let pendingRestore;
 function validateBackup(data) {
@@ -435,19 +506,21 @@ function validateBackup(data) {
 document.addEventListener('change', async e => {
   const el = e.target;
   if (el.dataset.task) {
-    const expanded = Array.from(document.querySelectorAll('.weeks details'), d => d.open);
     state.done[el.dataset.task] = el.checked;
     save();
-    render();
-    document.querySelectorAll('.weeks details').forEach((d, i) => d.open = expanded[i]);
+    refreshTasks();
     const input = document.querySelector('[data-task="' + el.dataset.task + '"]');
     input?.focus({preventScroll: true});
     return;
   }
-  if (el.id === 'weekpick') changeWeek(+el.value);
-  if (el.id === 'phase') {
-    programFilter = el.value;
+  if (el.id === 'weekpick') {
+    changeWeek(+el.value);
+    $('#weekpick').focus({preventScroll: true});
+  }
+  if (el.id === 'month') {
+    programMonth = +el.value;
     render();
+    $('#month').focus({preventScroll: true});
   }
   if (el.id === 'group') {
     group = el.value;
@@ -479,16 +552,10 @@ document.addEventListener('input', e => {
     $('#savestatus').textContent = ok ? 'Note enregistrée sur cet appareil' : 'Stockage indisponible';
   }
 });
-$('#menu').onclick = () => {
-  const open = document.body.classList.toggle('menuopen');
-  $('#menu').setAttribute('aria-expanded', String(open));
-  if (open) $('#nav a').focus();
+$('.skip').onclick = e => {
+  e.preventDefault();
+  $('#main').focus();
 };
-$('#shade').onclick = closeMenu;
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeMenu();
-});
-$('#nav').onclick = closeMenu;
 window.addEventListener('hashchange', route);
 window.addEventListener('storage', e => {
   if (e.key === key && e.newValue) {

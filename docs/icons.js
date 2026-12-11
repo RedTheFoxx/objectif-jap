@@ -1,4 +1,6 @@
 const paths = {
+  arrow: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
   dashboard:
       '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   book: '<path d="M3 4c4-1 6 0 9 2 3-2 5-3 9-2v15c-4-1-6 0-9 2-3-2-5-3-9-2zM12 6v15"/>',

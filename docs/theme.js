@@ -9,7 +9,7 @@
   function apply(value) {
     const light = value === 'light';
     root.dataset.theme = light ? 'light' : 'dark';
-    chrome.content = light ? '#fafafa' : '#101012';
+    chrome.content = light ? '#faf9f6' : '#141619';
     const button = document.querySelector('[data-theme-toggle]');
     if (!button) return;
     const label = light ? 'Activer le thème sombre' : 'Activer le thème clair';
