@@ -356,3 +356,360 @@ Version 2.1 : Hakai assure intégralement les échanges pédagogiques oraux et l
 Version 2.0 : accélération de la pré-rentrée et examen conjoint des kana le 13 décembre ; Genki maintenu à partir de janvier ; 350 kanji au lieu de 317 ; lecture et dialogue dès janvier ; ajout des TD d'analyse, rédaction, traduction, phonétique et civilisation ; progression mensuelle ; deux semestres, partiels et examens internes ; nouvelle grille d’évaluation ; retrait de l’inscription officielle au JLPT ; adaptation à une charge variable ; maintien du suivi hebdomadaire réel.
 
 Les correspondances entre Genki et le programme précis de L1 ne sont pas établies leçon par leçon à partir de supports internes de l’Inalco. Les seuils de réussite, les dates de partiels et les cibles de vocabulaire sont des décisions pédagogiques personnelles, révisables en fonction des résultats. L’objectif N4 ne garantit ni une certification ni la validation d’une licence. Le parcours L2/N3 pour 2028 sera défini après le bilan annuel.
+
+## 11. Inventaire des kanji
+
+Liste curée des kanji du parcours (Genki I leçons 3 à 12, Genki II leçons 13 à 23, puis un ensemble complémentaire), régénérée dans `docs/kanji-data.js` par `scripts/prepare.py`. Source unique de vérité (principe III). La colonne « Semaine » indique la semaine cible du programme ; elle sert de repère, pas de quota strict.
+
+| Kanji | Lectures | Sens | Mot | Leçon Genki | Semaine |
+|-------|------------|-------|-------|-------------|---------|
+| 一 | イチ | un, 1 | 一人 (ひとり) | L3 | 7 |
+| 二 | ニ | deux, 2 | 二月 (にげつ) | L3 | 7 |
+| 三 | サン、み | trois, 3 | 三日 (みっか) | L3 | 7 |
+| 四 | シ、ヨン、よん | quatre, 4 | 四時 (よじ) | L3 | 8 |
+| 五 | ゴ | cinq, 5 | 五分 (ごふん) | L3 | 8 |
+| 六 | ロク | six, 6 | 六時 (ろくじ) | L3 | 8 |
+| 七 | シチ、ナナ | sept, 7 | 七日 (なのか) | L3 | 8 |
+| 八 | ハチ | huit, 8 | 八月 (はちがつ) | L3 | 9 |
+| 九 | キュウ、ク | neuf, 9 | 九日 (ここのか) | L3 | 9 |
+| 十 | ジュウ | dix, 10 | 十月 (じゅうがつ) | L3 | 9 |
+| 百 | ヒャク | cent, 100 | 二百 (にひゃく) | L3 | 9 |
+| 千 | セン | mille, 1000 | 千円 (せんえん) | L3 | 9 |
+| 万 | マン、バン | dix mille, 10 000 | 一万円 (いちまんえん) | L3 | 10 |
+| 円 | エン、まる.い | yen ; rond | 円 (えん) | L3 | 10 |
+| 時 | ジ、とき | heure ; temps | 時間 (じかん) | L3 | 10 |
+| 日 | ニチ、ジツ、ひ、か | soleil ; jour ; date | 日本 (にほん) | L4 | 11 |
+| 本 | ホン、もと | livre ; origine | 日本語 (にほんご) | L4 | 11 |
+| 人 | ジン、ニン、ひと | personne | 日本人 (にほんじん) | L4 | 11 |
+| 月 | ゲツ、ガツ、つき | lune ; mois | 一月 (いちがつ) | L4 | 11 |
+| 火 | カ、ひ | feu | 火曜日 (かようび) | L4 | 11 |
+| 水 | スイ、みず | eau | 水曜日 (すいようび) | L4 | 11 |
+| 木 | モク、キ、こ | arbre ; bois | 木曜日 (もくようび) | L4 | 11 |
+| 金 | キン、かね | or ; argent | 金曜日 (きんようび) | L4 | 12 |
+| 土 | ド、ツチ、つち | terre | 土曜日 (どようび) | L4 | 12 |
+| 曜 | ヨウ | astre ; jour de la semaine | 曜日 (ようび) | L4 | 12 |
+| 上 | ジョウ、うえ、うわ、あ.げる、のぼ.る | dessus ; monter | 上手 (じょうず) | L4 | 12 |
+| 下 | カ、ゲ、した、さ.げる、くだ.さる | dessous ; descendre | 地下 (ちか) | L4 | 12 |
+| 中 | チュウ、なか | dedans ; milieu | 中 (なか) | L4 | 12 |
+| 半 | ハン、なか | moitié | 半分 (はんぶん) | L4 | 12 |
+| 山 | サン、やま | montagne | 富士山 (ふじさん) | L5 | 13 |
+| 川 | セン、かわ | rivière | 河川 (かせん) | L5 | 13 |
+| 元 | ゲン、もと | ex- ; origine | 元気 (げんき) | L5 | 13 |
+| 気 | キ、け | esprit ; énergie ; temps | 天気 (てんき) | L5 | 13 |
+| 天 | テン | ciel | 天気 (てんき) | L5 | 13 |
+| 私 | シ、わたし | je ; privé | 私 (わたし) | L5 | 13 |
+| 今 | コン、キン、いま | maintenant | 今日 (きょう) | L5 | 13 |
+| 田 | デン、た | champ de riz | 田中 (たなか) | L5 | 14 |
+| 女 | ジョ、おんな、め | femme | 女性 (じょせい) | L5 | 14 |
+| 男 | ダン、ナン、おとこ、お | homme ; mâle | 男性 (だんせい) | L5 | 14 |
+| 見 | ケン、み.る、み.せる | voir | 意見 (いけん) | L5 | 14 |
+| 行 | コウ、ゆ.く、おこな.う | aller | 行為 (こうい) | L5 | 14 |
+| 食 | ショク、た.べる、く.う | manger ; repas | 食べる (たべる) | L5 | 14 |
+| 飲 | イン、の.む | boire | 飲む (のむ) | L5 | 14 |
+| 東 | トウ、ひがし | est | 東京 (とうきょう) | L6 | 15 |
+| 西 | セイ、ニシ、にし | ouest | 西洋 (せいよう) | L6 | 15 |
+| 南 | ナン、みなみ | sud | 指南 (しなん) | L6 | 15 |
+| 北 | ホク、きた | nord | 北上 (ほくじょう) | L6 | 15 |
+| 口 | クチ、くち | bouche | 人口 (じんこう) | L6 | 16 |
+| 出 | シュツ、で.る、だ.す | sortir | 出口 (でぐち) | L6 | 16 |
+| 右 | ウ、みぎ | droite | 右手 (みぎて) | L6 | 16 |
+| 左 | サ、ひだり | gauche | 左手 (ひだりて) | L6 | 16 |
+| 分 | ブン、フン、わ.かる、わ.ける | minute ; partager ; comprendre | 十分 (じゅっぷん) | L6 | 16 |
+| 先 | セン、さき、ま.ず | avant ; précédent | 先生 (せんせい) | L6 | 16 |
+| 生 | セイ、ショウ、なま、い.きる、う.まれる | vie ; naître ; étudiant | 学生 (がくせい) | L6 | 16 |
+| 大 | ダイ、タイ、おお.きい | grand | 大学 (だいがく) | L6 | 17 |
+| 学 | ガク、まな.ぶ | étudier ; science | 学生 (がくせい) | L6 | 17 |
+| 外 | ガイ、そと、はず.る | dehors ; extérieur | 外国 (がいこく) | L6 | 17 |
+| 国 | コク、くに | pays | 国 (くに) | L6 | 17 |
+| 京 | キョウ、ケイ、みやこ | capital | 東京 (とうきょう) | L7 | 18 |
+| 子 | シ、ス、こ、ね | enfant | 子供 (こども) | L7 | 18 |
+| 小 | ショウ、ちい.さい、お- | petit | 小学生 (しょうがくせい) | L7 | 18 |
+| 会 | カイ、あ.う | rencontrer ; association | 会社 (かいしゃ) | L7 | 18 |
+| 社 | シャ、やしろ | société ; sanctuaire | 会社 (かいしゃ) | L7 | 18 |
+| 父 | フ、ふ、とう、ちち | père | 父母 (ふぼ) | L7 | 18 |
+| 母 | ボ、はは | mère | 父母 (ふぼ) | L7 | 18 |
+| 高 | コウ、たか.い、たか- | haut ; cher | 高校 (こうこう) | L7 | 19 |
+| 校 | コウ | école | 学校 (がっこう) | L7 | 19 |
+| 毎 | マイ | chaque | 毎日 (まいにち) | L7 | 19 |
+| 語 | ゴ、かた.る | langue ; dire | 日本語 (にほんご) | L7 | 19 |
+| 文 | ブン、モン、ふみ | phrase ; littérature | 文学 (ぶんがく) | L7 | 19 |
+| 帰 | キ、かえ.る、かえ.す | rentrer | 帰国 (きこく) | L7 | 19 |
+| 入 | ニュウ、い.る、い.れる、は.い.る | entrer | 入口 (いりぐち) | L7 | 19 |
+| 員 | イン | membre | 社員 (しゃいん) | L8 | 20 |
+| 新 | シン、あたら.しい、に.し | nouveau | 新聞 (しんぶん) | L8 | 20 |
+| 聞 | ブン、き.く、き.こえる | entendre ; demander | 新聞 (しんぶん) | L8 | 20 |
+| 作 | サク、つく.る | faire ; créer | 作文 (さくぶん) | L8 | 20 |
+| 仕 | シ、つか.う | servir (dans 仕事) | 仕事 (しごと) | L8 | 20 |
+| 事 | ジ、ズ、こと | chose ; affaire | 仕事 (しごと) | L8 | 20 |
+| 電 | デン | électricité | 電車 (でんしゃ) | L8 | 20 |
+| 車 | シャ、くるま | voiture ; roue | 電車 (でんしゃ) | L8 | 21 |
+| 休 | キュウ、やす.む、やす.める | se reposer | 休み (やすみ) | L8 | 21 |
+| 言 | ゲン、い.う、こと | dire | 言語 (げんご) | L8 | 21 |
+| 読 | ドク、よ.む | lire | 読書 (どくしょ) | L8 | 21 |
+| 思 | シ、おも.う | penser | 思い出 (おもいで) | L8 | 21 |
+| 次 | ジ、つ.ぎ、つぎ | suivant | 次 (つぎ) | L8 | 21 |
+| 何 | ナニ、ナヌ、なに、なん | quoi ; quel | 何か (なにか) | L8 | 21 |
+| 午 | ゴ | midi | 午前 (ごぜん) | L9 | 22 |
+| 後 | ゴ、のち、うし.ろ、おく.る | après ; derrière | 午後 (ごご) | L9 | 22 |
+| 前 | ゼン、ま.え、ぜん.に | avant ; devant | 名前 (なまえ) | L9 | 22 |
+| 名 | メイ、な | nom | 名前 (なまえ) | L9 | 22 |
+| 白 | ハク、シロ、しろ、しろ.い | blanc | 白い (しろい) | L9 | 22 |
+| 雨 | ウ、あめ | pluie | 大雨 (おおあめ) | L9 | 22 |
+| 書 | ショ、か.く | écrire | 教科書 (きょうかしょ) | L9 | 22 |
+| 友 | ユウ、とも | ami | 友達 (ともだち) | L9 | 22 |
+| 間 | カン、ケン、あいだ、ま | intervalle ; entre | 時間 (じかん) | L9 | 23 |
+| 家 | カ、ケ、いえ、や | maison ; foyer | 家庭 (かてい) | L9 | 23 |
+| 話 | ワ、はな.す、はなし | parler ; histoire | 電話 (でんわ) | L9 | 23 |
+| 少 | ショウ、すく.ない、すこ.し | peu | 少し (すこし) | L9 | 23 |
+| 古 | コ、ふる.い、ふる.す | vieux | 古本 (ふるほん) | L9 | 23 |
+| 知 | チ、し.る、し.らせる | savoir | 知らせ (しらせ) | L9 | 23 |
+| 来 | ライ、く.る、こ、た.ず | venir | 来週 (らいしゅう) | L9 | 23 |
+| 住 | ジュウ、す.む、す.ま.う | habiter | 住所 (じゅうしょ) | L10 | 24 |
+| 正 | セイ、マサ、ただ.しい、まさ.に | correct ; légitime | 正月 (しょうがつ) | L10 | 24 |
+| 年 | ネン、トシ、とし | année | 今年 (ことし) | L10 | 24 |
+| 売 | バイ、う.る、う.れる | vendre | 売り場 (うりば) | L10 | 24 |
+| 買 | バイ、か.う | acheter | 買い物 (かいもの) | L10 | 24 |
+| 町 | チョウ、まち | ville ; rue | 町 (まち) | L10 | 24 |
+| 長 | チョウ、なが.い、おさ | long ; chef | 長い (ながい) | L10 | 24 |
+| 道 | ドウ、ミチ、みち | route ; chemin | 道路 (どうろ) | L10 | 25 |
+| 雪 | セツ、ゆき | neige | 大雪 (おおゆき) | L10 | 25 |
+| 立 | リツ、リゅう、た.つ、た.てる | se lever ; debout | 立つ (たつ) | L10 | 25 |
+| 自 | ジ、みずか.ら | soi-même | 自分 (じぶん) | L10 | 25 |
+| 夜 | ヤ、ヨル、よる | nuit | 夜 (よる) | L10 | 25 |
+| 朝 | チョウ、アサ、あさ | matin | 朝 (あさ) | L10 | 25 |
+| 持 | モチ、モツ、も.つ | tenir ; avoir | 持ち物 (もちもの) | L10 | 25 |
+| 手 | シュ、て、た- | main | 手紙 (てがみ) | L11 | 26 |
+| 紙 | シ、かみ | papier | 手紙 (てがみ) | L11 | 26 |
+| 好 | コウ、す.き、よ.い、この.む | aimer | 好き (すき) | L11 | 26 |
+| 近 | キン、ちか.い、ちか.づ.く | proche | 近所 (きんじょ) | L11 | 26 |
+| 明 | メイ、ミョウ、あ.かるい、あ.ける | clair ; lumineux | 明日 (あした) | L11 | 26 |
+| 病 | ビョウ、やまい | maladie | 病院 (びょういん) | L11 | 26 |
+| 院 | イン | institution | 病院 (びょういん) | L11 | 26 |
+| 映 | エイ、う.つる、は.える | projeter ; refléter | 映画 (えいが) | L11 | 26 |
+| 画 | ガ、カク、えが.く、か.く | dessin ; trait | 映画 (えいが) | L11 | 27 |
+| 歌 | カ、うた、うた.う | chant ; chanter | 歌う (うたう) | L11 | 27 |
+| 市 | シ、いち | ville (marché) | 市場 (しじょう) | L11 | 27 |
+| 所 | ショ、ところ | lieu | 場所 (ばしょ) | L11 | 27 |
+| 勉 | ベン、つと.める | effort | 勉強 (べんきょう) | L11 | 27 |
+| 強 | キョウ、つよ.い、つよ.まる、つよ.める | fort | 勉強 (べんきょう) | L11 | 27 |
+| 有 | ユウ、あ.る | avoir ; exister | 有名 (ゆうめい) | L11 | 27 |
+| 旅 | リョ、たび | voyage | 旅行 (りょこう) | L11 | 27 |
+| 昔 | セキ、ムカシ、むかし | autrefois | 昔 (むかし) | L12 | 28 |
+| 神 | シン、かみ | dieu ; esprit | 神社 (じんじゃ) | L12 | 28 |
+| 早 | ソウ、ハヤ、はや.い、はや- | tôt ; rapide | 早い (はやい) | L12 | 28 |
+| 起 | キ、お.きる、お.こす | se lever ; se produire | 起床 (きしょう) | L12 | 29 |
+| 牛 | ギュウ、うし | vache | 牛肉 (ぎゅうにく) | L12 | 29 |
+| 使 | シ、つか.う、つか.い | utiliser | 使い方 (つかいかた) | L12 | 29 |
+| 働 | ドウ、はた.く | travailler | 労働 (ろうどう) | L12 | 30 |
+| 連 | レン、つら.なる、つ.れる | lié ; ensemble | 連続 (れんぞく) | L12 | 30 |
+| 別 | ベツ、わ.ける、わ.かれる | séparé ; autre | 別々 (べつべつ) | L12 | 30 |
+| 度 | ド、タビ、たび | fois ; degré | 一度 (いちど) | L12 | 30 |
+| 赤 | セキ、あか、あ.か、あか.らむ | rouge | 赤い (あかい) | L12 | 30 |
+| 青 | セイ、アオ、あお | bleu | 青い (あおい) | L12 | 31 |
+| 色 | ショク、シキ、いろ | couleur | 色 (いろ) | L12 | 31 |
+| 物 | ブツ、モツ、もの | chose | 食べ物 (たべもの) | L13 | 33 |
+| 鳥 | チョウ、とり | oiseau | 小鳥 (ことり) | L13 | 33 |
+| 料 | リョウ | tarif ; matériau | 料理 (りょうり) | L13 | 33 |
+| 理 | リ | raison ; logique | 料理 (りょうり) | L13 | 33 |
+| 特 | トク、とっ | spécial | 特別 (とくべつ) | L13 | 33 |
+| 安 | アン、やす.い | bon marché ; sûr | 安い (やすい) | L13 | 33 |
+| 飯 | ハン、めし | repas ; riz | ご飯 (ごはん) | L13 | 33 |
+| 肉 | ニク | viande | 牛肉 (ぎゅうにく) | L13 | 33 |
+| 悪 | アク、わる.い、わ.るい | mauvais | 悪い (わるい) | L13 | 34 |
+| 体 | タイ、からだ | corps | 体 (からだ) | L13 | 34 |
+| 同 | ドウ、おな.じ | même | 同じ (おなじ) | L13 | 34 |
+| 着 | チャク、き.る、つ.く | mettre ; arriver | 着く (つく) | L13 | 34 |
+| 空 | クウ、そら、あ.く、から | ciel ; vide | 空港 (くうこう) | L13 | 34 |
+| 港 | コウ、みなと | port | 港町 (みなとまち) | L13 | 34 |
+| 昼 | チュウ、ひる | midi ; jour | 昼食 (ちゅうしょく) | L13 | 34 |
+| 海 | カイ、うみ | mer | 海外 (かいがい) | L13 | 34 |
+| 彼 | カ、かれ、かの | il ; elle ; ce | 彼 (かれ) | L14 | 34 |
+| 代 | ダイ、タイ、よ、か.わる | époque ; remplacer | 年代 (ねんだい) | L14 | 34 |
+| 留 | リュウ、と.まる、と.める | rester | 留学 (りゅうがく) | L14 | 34 |
+| 族 | ゾク | famille ; tribu | 家族 (かぞく) | L14 | 34 |
+| 親 | シン、おや、した.しい | parent ; intime | 親切 (しんせつ) | L14 | 34 |
+| 切 | セツ、き.る、き.れる | couper | 切手 (きって) | L14 | 34 |
+| 英 | エイ | Angleterre ; excellent | 英語 (えいご) | L14 | 34 |
+| 店 | テン、みせ | boutique | 商店 (しょうてん) | L14 | 34 |
+| 去 | キョ、さ.る | quitter ; passé | 去年 (きょねん) | L14 | 35 |
+| 急 | キュウ、いそ.ぐ、せ.く | rapide ; urgent | 急行 (きゅうこう) | L14 | 35 |
+| 乗 | ジョウ、の.る、の.せる | monter | 乗車 (じょうしゃ) | L14 | 35 |
+| 当 | トウ、あ.たる、あ.てる | approprié ; toucher | 担当 (たんとう) | L14 | 35 |
+| 音 | オン、おと | son | 音楽 (おんがく) | L14 | 35 |
+| 楽 | ガク、ラク、たの.しい | plaisir ; facile | 音楽 (おんがく) | L14 | 35 |
+| 医 | イ | médecin | 医者 (いしゃ) | L14 | 35 |
+| 者 | シャ、もの | personne | 医者 (いしゃ) | L14 | 35 |
+| 死 | シ、し.ぬ、し.に.る | mourir | 死亡 (しぼう) | L15 | 35 |
+| 意 | イ | intention ; idée | 意味 (いみ) | L15 | 35 |
+| 味 | ミ、あじ | goût | 意味 (いみ) | L15 | 35 |
+| 注 | チュウ、そそ.ぐ | verser ; noter | 注意 (ちゅうい) | L15 | 35 |
+| 夏 | カ、ナツ、なつ | été | 夏休み (なつやすみ) | L15 | 35 |
+| 魚 | ギョ、さかな、うお | poisson | 魚 (さかな) | L15 | 35 |
+| 寺 | ジ、てら | temple | 寺院 (じいん) | L15 | 35 |
+| 広 | コウ、ひろ.い、ひろ.まる、ひろ.げる | large | 広い (ひろい) | L15 | 35 |
+| 足 | ソク、あし、た.りる、た.す | pied ; suffisant | 足 (あし) | L15 | 36 |
+| 転 | テン、ころ.ぶ、ころ.がる、まわ.す | tomber ; tourner | 転校 (てんこう) | L15 | 36 |
+| 借 | シャク、か.りる | emprunter | 借家 (しゃくや) | L15 | 36 |
+| 走 | ソウ、はし.る | courir | 走路 (そうろ) | L15 | 36 |
+| 場 | ジョウ、ば | lieu | 場所 (ばしょ) | L15 | 36 |
+| 建 | ケン、た.てる、た.て.てる | construire | 建築 (けんちく) | L15 | 36 |
+| 地 | チ、じ | terrain ; lieu | 地下 (ちか) | L15 | 36 |
+| 通 | ツウ、とお.る、とお.す、かよ.う | passer ; traverser | 通学 (つうがく) | L15 | 36 |
+| 供 | キョウ、ク、とも、そな.える | fournir ; compagnon | 提供 (ていきょう) | L16 | 37 |
+| 世 | セイ、セ、よ | monde ; génération | 世界 (せかい) | L16 | 37 |
+| 界 | カイ | monde ; domaine | 世界 (せかい) | L16 | 37 |
+| 全 | ゼン、すべ.て、まった.く | tout ; entier | 全力 (ぜんりょく) | L16 | 37 |
+| 部 | ブ | partie ; service | 部分 (ぶぶん) | L16 | 38 |
+| 始 | シ、はじ.まる、はじ.める | commencer | 始まる (はじまる) | L16 | 38 |
+| 週 | シュウ | semaine | 今週 (こんしゅう) | L16 | 38 |
+| 考 | コウ、かんが.える | penser ; réfléchir | 考察 (こうさつ) | L16 | 38 |
+| 開 | カイ、あ.く、あ.ける、ひら.く | ouvrir | 開発 (かいはつ) | L16 | 38 |
+| 屋 | ヤ、や | boutique ; maison | 書店 (しょてん) | L16 | 38 |
+| 方 | ホウ、カタ、がた | côté ; direction ; manière | 方 (かた) | L16 | 38 |
+| 運 | ウン、はこ.ぶ | destination ; porter | 運動 (うんどう) | L16 | 38 |
+| 動 | ドウ、うご.く、うご.かす | bouger | 運動 (うんどう) | L16 | 39 |
+| 教 | キョウ、おし.える | enseigner | 教室 (きょうしつ) | L16 | 39 |
+| 室 | シツ、むろ | salle ; pièce | 教室 (きょうしつ) | L16 | 39 |
+| 以 | イ | être au-delà de ; par | 以上 (いじょう) | L16 | 39 |
+| 野 | ヤ、ノ | campagne ; champ | 野原 (のはら) | L17 | 39 |
+| 習 | シュウ、なら.う | apprendre ; réviser | 練習 (れんしゅう) | L17 | 39 |
+| 主 | シュ、ヌシ、おも | seigneur ; principal | 主任 (しゅにん) | L17 | 39 |
+| 歳 | セイ、サイ、とし、よわい | âge ; années | 歳 (とし) | L17 | 39 |
+| 集 | シュウ、あつ.まる、あつ.める | rassembler | 集合 (しゅうごう) | L17 | 40 |
+| 発 | ハツ、た.つ | émettre ; partir | 発音 (はつおん) | L17 | 40 |
+| 表 | ヒョウ、おもて、あらわ.す | tableau ; extérieur | 表面 (ひょうめん) | L17 | 40 |
+| 品 | ヒナ、シナ、しな | objet ; qualité | 商品 (しょうひん) | L17 | 40 |
+| 写 | シャ、うつ.す | copier ; photographier | 写真 (しゃしん) | L17 | 40 |
+| 真 | シン、マ | vrai | 写真 (しゃしん) | L17 | 40 |
+| 字 | ジ | caractère ; lettre | 字引 (じびき) | L17 | 40 |
+| 活 | カツ | vie ; actif | 生活 (せいかつ) | L17 | 41 |
+| 結 | ケツ、むす.ぶ | lier ; nouer | 結婚 (けっこん) | L17 | 41 |
+| 婚 | コン | mariage | 結婚 (けっこん) | L17 | 41 |
+| 歩 | ホ、フ、ある.く、あゆ.む | pas ; marcher | 散歩 (さんぽ) | L17 | 41 |
+| 目 | モク、メ、め | œil ; but | 目的 (もくてき) | L18 | 42 |
+| 的 | テキ | but ; adjectif | 目的 (もくてき) | L18 | 42 |
+| 洋 | ヨウ | occident ; océan | 西洋 (せいよう) | L18 | 42 |
+| 服 | フク | vêtement ; médicament | 服 (ふく) | L18 | 42 |
+| 堂 | ドウ | salon ; hall | 食堂 (しょくどう) | L18 | 42 |
+| 力 | リョク、リキ、チカラ | force | 体力 (たいりょく) | L18 | 42 |
+| 授 | ジュ | confier ; enseigner | 教授 (きょうじゅ) | L18 | 42 |
+| 業 | ギョウ、わざ | métier ; entreprise | 授業 (じゅぎょう) | L18 | 42 |
+| 試 | シ、ため.す | tester | 試験 (しけん) | L18 | 43 |
+| 験 | ケン、ためし、しるし | épreuve ; effet | 試験 (しけん) | L18 | 43 |
+| 貸 | タイ、か.す | prêter | 貸出 (かしだし) | L18 | 43 |
+| 図 | ズ、はか.る | figure ; plan | 図書 (としょ) | L18 | 43 |
+| 館 | カン | building ; bâtiment | 映画館 (えいがかん) | L18 | 43 |
+| 終 | シュウ、お.わる、お.える | finir | 終了 (しゅうりょう) | L18 | 43 |
+| 宿 | シュク、やど | loge ; devoir | 宿題 (しゅくだい) | L18 | 43 |
+| 題 | ダイ | sujet ; titre | 宿題 (しゅくだい) | L18 | 43 |
+| 春 | シュン、はる | printemps | 青春 (せいしゅん) | L19 | 44 |
+| 秋 | シュウ、あき | automne | 秋季 (しゅうき) | L19 | 44 |
+| 冬 | トウ、ふゆ | hiver | 冬季 (とうき) | L19 | 44 |
+| 花 | カ、はな | fleur | 花見 (はなみ) | L19 | 44 |
+| 様 | ヨウ、さま、よう | manière ; Monsieur/Madame | 様子 (ようす) | L19 | 44 |
+| 不 | フ、ブ | ne pas ; négatif | 不可 (ふか) | L19 | 44 |
+| 姉 | シ、あね | sœur aînée | 姉妹 (しまい) | L19 | 44 |
+| 兄 | ケイ、あに | grand frère | 兄弟 (きょうだい) | L19 | 44 |
+| 漢 | カン | chinois ; Han | 漢字 (かんじ) | L19 | 45 |
+| 卒 | ソツ、そ.つ | finir ; diplômé | 卒業 (そつぎょう) | L19 | 45 |
+| 工 | コウ | travail ; industrie | 工学 (こうがく) | L19 | 45 |
+| 研 | ケン、と.ぐ | polir ; étudier | 研究 (けんきゅう) | L19 | 45 |
+| 究 | キュウ、きわ.める | étudier à fond | 研究 (けんきゅう) | L19 | 45 |
+| 質 | シツ、ち | qualité ; matière | 質問 (しつもん) | L19 | 45 |
+| 問 | モン、と.う、とん | question ; demander | 質問 (しつもん) | L19 | 45 |
+| 多 | タ、おお.い | beaucoup ; multiple | 多少 (たしょう) | L19 | 45 |
+| 皿 | セイ、サラ、さら | assiette | 小皿 (こざら) | L20 | 46 |
+| 声 | セイ、コエ、こえ | voix | 歌声 (うたごえ) | L20 | 46 |
+| 茶 | チャ、チ | thé | お茶 (おちゃ) | L20 | 46 |
+| 止 | シ、と.まる、と.める、や.める | s'arrêter | 止む (やむ) | L20 | 46 |
+| 枚 | マイ | feuille (comp.) | 一枚 (いちまい) | L20 | 46 |
+| 両 | リョウ | deux ; les deux | 両方 (りょうほう) | L20 | 46 |
+| 無 | ム、な.い | ne pas avoir ; rien | 無事 (ぶじ) | L20 | 46 |
+| 払 | フツ、はら.う | payer | 支払い (しはらい) | L20 | 46 |
+| 心 | シン、ココロ | cœur | 心配 (しんぱい) | L20 | 47 |
+| 笑 | ショウ、わら.う、え.む | rire | 笑う (わらう) | L20 | 47 |
+| 絶 | ゼツ、た.える、た.つ | couper ; extrême | 絶対 (ぜったい) | L20 | 47 |
+| 対 | タイ、そる | face à ; couple | 対応 (たいおう) | L20 | 47 |
+| 痛 | ツウ、いた.い、いた.む | douleur ; douloureux | 痛い (いたい) | L20 | 47 |
+| 最 | サイ、もっとも | plus ; extrême | 最後 (さいご) | L20 | 47 |
+| 続 | ゾク、つづ.く、つづ.ける | continuer | 連続 (れんぞく) | L20 | 47 |
+| 信 | シン | croire ; confiance | 信頼 (しんらい) | L21 | 48 |
+| 経 | ケイ、キョウ、へ.る | passer ; classique | 経験 (けいけん) | L21 | 48 |
+| 台 | タイ | support ; machine | 台所 (だいどころ) | L21 | 48 |
+| 風 | フウ、カゼ、かぜ | vent ; air | 天気 (てんき) | L21 | 48 |
+| 犬 | ケン、いぬ | chien | 犬 (いぬ) | L21 | 48 |
+| 重 | ジュウ、おも.い、かさ.ねる | lourd ; peser | 重要 (じゅうよう) | L21 | 48 |
+| 初 | ショ、うい、はじ.め、はつ- | premier ; début | 初め (はじめ) | L21 | 48 |
+| 若 | ジャク、モ、わか.い | jeune | 若い (わかい) | L21 | 48 |
+| 送 | ソウ、おく.る | envoyer ; accompagner | 放送 (ほうそう) | L21 | 49 |
+| 幸 | コウ、さいわい | bonheur | 幸運 (こううん) | L21 | 49 |
+| 計 | ケイ、はか.る | mesurer ; plan | 計画 (けいかく) | L21 | 49 |
+| 遅 | チ、おそ.い、おく.れる | lent ; en retard | 遅い (おそい) | L21 | 49 |
+| 配 | ハイ、くば.る | distribuer ; époux | 配布 (はいふ) | L21 | 49 |
+| 弟 | テイ、ダイ、おとうと | petit frère | 兄弟 (きょうだい) | L21 | 49 |
+| 妹 | マイ、いもうと | petite sœur | 姉妹 (しまい) | L21 | 49 |
+| 記 | キ、しる.す | noter ; raconter | 記者 (きしゃ) | L22 | 50 |
+| 銀 | ギン | argent (Ag) | 銀行 (ぎんこう) | L22 | 50 |
+| 回 | カイ、まわ.す、まわ.る | tour ; fois | 回答 (かいとう) | L22 | 50 |
+| 夕 | セキ、ゆう | soir | 夕方 (ゆうがた) | L22 | 50 |
+| 黒 | コク、くろ | noir | 黒い (くろい) | L22 | 51 |
+| 用 | ヨウ、もち.いる | utiliser ; besoin | 用意 (ようい) | L22 | 51 |
+| 末 | マツ、スエ、すえ | fin ; extrémité | 最後 (さいご) | L22 | 51 |
+| 待 | タイ、ま.つ | attendre | 待合 (まちあい) | L22 | 51 |
+| 残 | ザン、のこ.る、のこ.す | rester ; laisser | 残高 (ざんだか) | L22 | 51 |
+| 駅 | エキ | gare | 駅 (えき) | L22 | 51 |
+| 番 | バン | numéro ; tour | 番号 (ばんごう) | L22 | 51 |
+| 説 | セツ | dire ; théorie | 説明 (せつめい) | L22 | 51 |
+| 案 | アン | projet ; idée | 案内 (あんない) | L22 | 52 |
+| 内 | ナイ、ウチ | dedans ; intérieur | 内部 (ないぶ) | L22 | 52 |
+| 忘 | ボウ、わす.れる | oublier | 忘れる (わすれる) | L22 | 52 |
+| 守 | シュ、マモル、まも.る | protéger ; observer | 守る (まもる) | L22 | 52 |
+| 顔 | ガン、かお | visage | 顔 (かお) | L23 | 52 |
+| 悲 | ヒ、かな.しい、かな.し.む | triste | 悲しい (かなしい) | L23 | 52 |
+| 怒 | ド、おこ.る | se mettre en colère | 怒る (おこる) | L23 | 52 |
+| 違 | イ、ちが.う、ちが.える | différent ; s'écarter | 違う (ちがう) | L23 | 52 |
+| 変 | ヘン、か.わる | changer ; bizarre | 変更 (へんこう) | L23 | 53 |
+| 比 | ヒ、くら.べる | comparer ; proportion | 比較 (ひかく) | L23 | 53 |
+| 情 | ジョウ、セイ | sentiment ; émotion | 感情 (かんじょう) | L23 | 53 |
+| 感 | カン | sentir ; émotion | 感情 (かんじょう) | L23 | 53 |
+| 調 | チョウ、ととの.える | chercher ; ton | 調査 (ちょうさ) | L23 | 53 |
+| 査 | サ | vérifier | 調査 (ちょうさ) | L23 | 53 |
+| 果 | カ、は.たす | fruit ; résultat | 果物 (くだもの) | L23 | 53 |
+| 化 | カ、ば.ける | changer ; -iser | 文化 (ぶんか) | L23 | 54 |
+| 横 | オウ、よこ | horizontal ; côté | 横 (よこ) | L23 | 54 |
+| 相 | ソウ、ショウ、あい | mutuel ; aspect | 相手 (あいて) | L23 | 54 |
+| 答 | トウ、こた.える、こたえ | répondre ; réponse | 答え (こたえ) | L23 | 54 |
+| 数 | スウ、かず、かぞ.える | nombre ; compter | 数学 (すうがく) | Compl. | 55 |
+| 美 | ビ、うつく.しい | beau | 美術 (びじゅつ) | Compl. | 55 |
+| 光 | コウ、ひかり、ひか.る | lumière | 光 (ひかり) | Compl. | 55 |
+| 点 | テン | point ; pointage | 点数 (てんすう) | Compl. | 55 |
+| 頭 | トウ、あたま、かしら | tête | 頭 (あたま) | Compl. | 55 |
+| 由 | ユ、ユイ、よし、よ.る | raison ; cause | 理由 (りゆう) | Compl. | 55 |
+| 量 | リョウ、はか.る、かさ | quantité ; mesurer | 量 (りょう) | Compl. | 56 |
+| 算 | サン | calcul ; nombre | 計算 (けいさん) | Compl. | 56 |
+| 除 | ジョ、のぞ.く、のけ.る | retirer ; diviser | 除く (のぞく) | Compl. | 56 |
+| 費 | ヒ | dépense ; frais | 交通費 (こうつうひ) | Compl. | 56 |
+| 済 | スイ、す.む、す.ます | fini ; se compléter | 済む (すむ) | Compl. | 56 |
+| 商 | ショウ、あきな.う | commerce ; marchander | 商店 (しょうてん) | Compl. | 56 |
+| 営 | エイ、いとな.む | gérer ; activité | 営業 (えいぎょう) | Compl. | 56 |
+| 務 | ム、つと.める | devoir ; affaires | 業務 (ぎょうむ) | Compl. | 56 |
+| 役 | ヤク | rôle ; fonctionnaire | 役 (やく) | Compl. | 56 |
+| 割 | ワリ、わ.る、さ.く | partager ; coupe ; prix | 割合 (わりあい) | Compl. | 56 |
+| 引 | イン、ひ.く | tirer ; retirer | 引く (ひく) | Compl. | 56 |
+| 受 | ジュ、う.ける、う.かる | recevoir | 受ける (うける) | Compl. | 57 |
+| 渡 | ワタ、わた.る、わた.す | traverser ; remettre | 渡す (わたす) | Compl. | 57 |
+| 求 | キュウ、もと.める | chercher ; demander | 求人 (きゅうじん) | Compl. | 57 |
+| 届 | トド、とど.ける、とど.く | livrer ; arriver | 届ける (とどける) | Compl. | 57 |
+| 泣 | ナ、な.く | pleurer | 泣く (なく) | Compl. | 57 |
+| 泳 | エイ、およ.ぐ | nager | 泳ぐ (およぐ) | Compl. | 57 |
+| 浴 | ヨク、あ.びる | se baigner | 入浴 (にゅうよく) | Compl. | 57 |
+| 寝 | ネ、ね.る、ねか.す | dormir ; allonger | 寝る (ねる) | Compl. | 57 |
+| 成 | セイ、ナ、な.る、な.す | devenir ; former | 成る (なる) | Compl. | 57 |
+| 良 | リョウ、よ.い | bon | 良い (よい) | Compl. | 57 |
+| 短 | タン、みじかい | court (longueur) | 短い (みじかい) | Compl. | 57 |
+| 狭 | ショウ、せま.い | étroit | 狭い (せまい) | Compl. | 58 |
+| 太 | タイ、ふと.い、ふと.る | épais ; gras | 太い (ふと.い) | Compl. | 58 |
+| 細 | サイ、ほそ.い、こま.か | fin ; mince | 細い (ほそい) | Compl. | 58 |
+| 軽 | ケイ、かる.い | léger | 軽い (かるい) | Compl. | 58 |
+| 厚 | コウ、あつ.い | épais ; généreux | 厚い (あつい) | Compl. | 58 |
+| 薄 | ハク、うす.い、うす.める | mince ; faible | 薄い (うすい) | Compl. | 58 |

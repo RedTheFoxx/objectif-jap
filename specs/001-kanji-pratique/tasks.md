@@ -16,14 +16,14 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 [P] Créer le `.gitignore` racine (entrée `scripts/.cache/`) et déposer `docs/assets/arphic-pl-LICENSE.txt` (texte integral de la Arphic Public License, même traitement que `docs/assets/dm-sans-LICENSE.txt`)
-- [ ] T002 [P] Créer le squelette `scripts/kanji-stroke-fixups.md` (fichier de correctifs d'ordre des traits japonais, vide + en-tête expliquant le format, cf. research.md R1-bis)
+- [X] T001 [P] Créer le `.gitignore` racine (entrée `scripts/.cache/`) et déposer `docs/assets/arphic-pl-LICENSE.txt` (texte integral de la Arphic Public License, même traitement que `docs/assets/dm-sans-LICENSE.txt`)
+- [X] T002 [P] Créer le squelette `scripts/kanji-stroke-fixups.md` (fichier de correctifs d'ordre des traits japonais, vide + en-tête expliquant le format, cf. research.md R1-bis)
 
 **Checkpoint**: rien ne casse ; aucun fichier de cache ne sera versionné.
 
 ## Phase 2: Foundational (BLOQUANT — prerequisite à toutes les stories)
 
-- [ ] T003 Constituer la section `## Inventaire des kanji` de `programme.md` : table ~350 kanji (Genki I+II + complémentaires) aux colonnes exactes du contrat [contracts/programme-kanji.md](./contracts/programme-kanji.md) ; contrôler visuellement l'ordre des traits japonais des caractères divergents (research.md R1-bis) et consigner les écarts dans `scripts/kanji-stroke-fixups.md`
+- [X] T003 Constituer la section `## Inventaire des kanji` de `programme.md` : table ~350 kanji (Genki I+II + complémentaires) aux colonnes exactes du contrat [contracts/programme-kanji.md](./contracts/programme-kanji.md) ; contrôler visuellement l'ordre des traits japonais des caractères divergents (research.md R1-bis) et consigner les écarts dans `scripts/kanji-stroke-fixups.md`
 - [ ] T004 Étendre `scripts/prepare.py` : parser la table « Inventaire des kanji » avec les asserts du contrat (unicité de `KanjiCandidat.char`, `KanjiCandidat.week` ∈ 1–58, motif strict de `KanjiCandidat.lesson`, nombre total ≥ 300) et écrire `docs/kanji-data.js` (forme de [contracts/generated-modules.md](./contracts/generated-modules.md)) ; exécuter et valider la régénération complète (data.js, reference.html inchangés de forme)
 - [ ] T005 Créer `scripts/strokes.py` : récupérer `hanzi-writer-data@2.0.1` (épinglé) via jsDelivr avec cache `scripts/.cache/`, filtrer aux caractères de l'inventaire, compacter (contours seuls, coordonnées entières boîte 1024), appliquer `scripts/kanji-stroke-fixups.md`, écrire `docs/kanji-strokes.js` ; mesurer la taille et, si > 1 Mo brut, découper par leçon Genki (research.md R7) ; script idempotent, réseau seulement au premier run
 - [ ] T006 Étendre l'état dans `docs/app.js` selon [contracts/storage.md](./contracts/storage.md) : `empty()` + `kanjiLearned`/`kanjiKnown`/`kanjiKnownReverse` (champs contraints : data-model.md · KanjiAppris.w/.date/.written et KanjiFlashcard), export `{version: 2}`, import acceptant v1 et v2 avec sanitisation (purga des clés flashcards non apprises, toast pour les `kanjiLearned` orphelins) ; vérifier qu'un état v1 existant est chargé sans perte

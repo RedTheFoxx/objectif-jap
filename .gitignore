@@ -1,0 +1,10 @@
+# Cache de génération (données hanzi-writer-data téléchargées par scripts/strokes.py)
+scripts/.cache/
+
+# Universels
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
