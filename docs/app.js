@@ -479,9 +479,11 @@ function render() {
       el.setAttribute('aria-pressed', String(el.classList.contains('active'))));
   if (view === 'kanji' && practiceMode === 'trace') {
     const canvas = $('#kanjitrace');
+    if (canvas) {
     drawPracticeGrid(canvas);
     bindTracing(canvas, {erase: () => traceErase});
-    if (traceKeep) {
+    }
+    if (canvas && traceKeep) {
       const img = new Image();
       img.onload = () => canvas.getContext('2d').drawImage(img, 0, 0);
       img.src = traceKeep;
@@ -716,7 +718,8 @@ function validateBackup(data) {
           field === 'kanjiLearned' ? !!v && typeof v === 'object' && Number.isInteger(v.w) && v.w >= 1 &&
               typeof v.date === 'string' && typeof v.written === 'boolean' :
           (field === 'kanjiKnown' || field === 'kanjiKnownReverse') ?
-              Object.hasOwn(result.kanjiLearned, k) && typeof v === 'boolean' :
+              // Les cartes inversées regroupent les caractères de même lecture (« 日・火 »).
+              k.split('・').every(c => Object.hasOwn(result.kanjiLearned, c)) && typeof v === 'boolean' :
                               /^[1-9]\d{0,3}$/.test(k) && typeof v === 'string';
       if (!valid) {
         // Sanitisation : on purge silencieusement les résultats flashcards non appris,
@@ -758,6 +761,7 @@ document.addEventListener('change', async e => {
   if (el.id === 'kanjipract') {
     practiceChar = el.value;
     guidePaused = false;
+    $('#kanjitrace')?.remove();  // le damier se réinitialise au changement de kanji
     render();
   }
   if (el.id === 'direction') {

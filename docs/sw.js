@@ -1,4 +1,4 @@
-const cacheName = 'objectif-jap-shell-v8';
+const cacheName = 'objectif-jap-shell-v9';
 const files = [
   './', './index.html', './style.css', './theme.js', './app.js', './data.js', './model.js', './kana.js', './icons.js',
   './kanji.js', './kanji-data.js', './kanji-strokes.js',
