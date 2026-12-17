@@ -14,6 +14,7 @@ import {
   learnedChars,
   lessons,
   lessonLabel,
+  kanjiStudyCards,
   toggleLearned,
   toggleWritten
 } from './kanji.js';
@@ -227,7 +228,7 @@ function dashboard() {
         ${examCard(event)}
         <article class="flashpromo">
           <div class="cardart" aria-hidden="true" lang="ja"><i>ア</i><b>あ</b></div>
-          <h2>Flashcards</h2><p>Hiragana et katakana</p>
+          <h2>Flashcards</h2><p>Hiragana, katakana et kanji appris</p>
           <a class="btn primary" href="#cartes">Réviser les kana ${icon('arrow', 16)}</a>
         </article>
       </aside>
@@ -401,11 +402,14 @@ function kanjiPage() {
       '<div id="kanjilist">' + kanjiList() + '</div></section>' + practicePanel();
 }
 function cardsPage() {
-  const opts = ['Base', 'Variantes', 'Combinaisons', 'Toutes'],
-        full = studyCards(deck, group, reverse);
-  const progress = reverse ? state.knownReverse : state.known;
+  const kanjiDeck = deck === 'kanji',
+        learned = kanjiDeck ? learnedChars(state) : null,
+        opts = kanjiDeck ? ['Toutes', ...lessons] : ['Base', 'Variantes', 'Combinaisons', 'Toutes'],
+        full = kanjiDeck ? kanjiStudyCards(learned, group, reverse) : studyCards(deck, group, reverse);
+  const progress = kanjiDeck ? (reverse ? state.kanjiKnownReverse : state.kanjiKnown)
+                             : (reverse ? state.knownReverse : state.known);
   const known = full.filter(c => progress[c.char]).length,
-        name = deck === 'hiragana' ? 'Hiragana' : 'Katakana';
+        name = deck === 'hiragana' ? 'Hiragana' : deck === 'katakana' ? 'Katakana' : 'Kanji (appris)';
   const resultLabel = reverse ? ' cartes retrouvées' : ' cartes reconnues';
   if (session) {
     const c = session.cards[session.index];
@@ -420,7 +424,8 @@ function cardsPage() {
     const prompt = reverse ? '<strong class="romaji">' + c.r + '</strong>' :
                              '<strong lang="ja">' + c.char + '</strong>';
     const answer = reverse ? '<b lang="ja">' + c.char + '</b>' : '<b>' + c.r + '</b>';
-    const hint = c.char.includes('・') ? 'Retrouve les deux écritures possibles.' : 'Retrouve le kana de tête.';
+    const hint = session.deck === 'kanji' ? 'Retrouve les lectures et le sens.'
+        : c.char.includes('・') ? 'Retrouve les deux écritures possibles.' : 'Retrouve le kana de tête.';
     return heading('Flashcards') + '<section class="panel practice"><div class="toolrow"><b>' + name + ' · ' +
         group + '</b>' + button('end', 'Quitter la série', 'textlink') + '</div><small>Carte ' +
         (session.index + 1) + ' sur ' + session.cards.length +
@@ -434,18 +439,19 @@ function cardsPage() {
   }
   return heading('Flashcards', 'Révise la lecture des kana ou retrouve-les de tête à partir du rōmaji.') +
       '<section class="panel practice"><div class="seg">' +
-      [
-        'hiragana', 'katakana'
-      ].map(d => button('deck:' + d, d === 'hiragana' ? 'Hiragana' : 'Katakana', d === deck ? 'active' : ''))
-          .join('') +
-      '</div><div class="deckglyph" lang="ja">' + (deck === 'hiragana' ? 'あ' : 'ア') + '</div><h2>' + name +
-      '</h2><label class="filter centered">Jeu de cartes <select id="group">' +
-      opts.map(o => '<option ' + (o === group ? 'selected' : '') + '>' + o + '</option>').join('') +
-      '</select></label><label class="filter centered">Sens de révision <select id="direction">' +
-      '<option value="forward"' + (reverse ? '' : ' selected') + '>Kana → rōmaji</option>' +
-      '<option value="reverse"' + (reverse ? ' selected' : '') + '>Rōmaji → kana</option>' +
-      '</select></label><p>' + known + ' / ' + full.length + resultLabel + '</p>' +
-      button('start', 'Commencer la révision', 'btn primary') + '</section>';
+      ['hiragana', 'katakana'].map(d => button('deck:' + d, d === 'hiragana' ? 'Hiragana' : 'Katakana', d === deck ? 'active' : '')).join('') +
+      button('deck:kanji', 'Kanji', kanjiDeck ? 'active' : '') +
+      '</div><div class="deckglyph" lang="ja">' + (deck === 'hiragana' ? 'あ' : deck === 'katakana' ? 'ア' : '日') + '</div><h2>' + name +
+      '</h2>' + (kanjiDeck && !full.length
+          ? '<p>Marque d’abord des kanji comme appris dans la vue <a class="textlink" href="#kanji">Kanji</a> : ce paquet ne contient que tes kanji appris.</p>'
+          : `<label class="filter centered">${kanjiDeck ? 'Leçon' : 'Jeu de cartes'} <select id="group">` +
+            opts.map(o => '<option ' + (o === group ? 'selected' : '') + '>' + o + '</option>').join('') +
+            '</select></label><label class="filter centered">Sens de révision <select id="direction">' +
+            '<option value="forward"' + (reverse ? '' : ' selected') + '>' + (kanjiDeck ? 'Caractère → lectures' : 'Kana → rōmaji') + '</option>' +
+            '<option value="reverse"' + (reverse ? ' selected' : '') + '>' + (kanjiDeck ? 'Lectures → caractère' : 'Rōmaji → kana') + '</option>' +
+            '</select></label><p>' + known + ' / ' + full.length + resultLabel + '</p>' +
+            button('start', 'Commencer la révision', 'btn primary')) +
+      '</section>';
 }
 function render() {
   const traceKeep = $('#kanjitrace') ? $('#kanjitrace').toDataURL() : null;
@@ -529,8 +535,8 @@ function report(id) {
 }
 const journal =
     'Temps réel (min) et jours travaillés\n\nLeçon Genki et notions\n\nKanji introduits, reconnus et écrits de mémoire\n\nVocabulaire reconnu et mots actifs testés\n\nÉcoute et lecture · supports et compréhension\n\nOral · tâche, durée et difficultés\n\nÉcrit · sujet, longueur et erreurs\n\nAnalyse et traduction\n\nMini-test /20 et éléments à revoir\n\nStatut et décision pour la semaine suivante\n';
-function newSession(cards) {
-  session = {cards: shuffle(cards), index: 0, correct: 0, flipped: false, missed: []};
+function newSession(cards, deckName) {
+  session = {deck: deckName, cards: shuffle(cards), index: 0, correct: 0, flipped: false, missed: []};
 }
 document.addEventListener('keydown', e => {
   if (!e.target.closest('.timeline') || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -649,14 +655,20 @@ document.addEventListener('click', e => {
     v.focus();
     return;
   }
-  if (act === 'deck') deck = arg;
-  if (act === 'start') newSession(studyCards(deck, group, reverse));
+  if (act === 'deck') {
+    if (deck !== arg) group = 'Toutes';
+    deck = arg;
+  }
+  if (act === 'start')
+    newSession(deck === 'kanji' ? kanjiStudyCards(learnedChars(state), group, reverse)
+                                : studyCards(deck, group, reverse), deck);
   if (act === 'end') session = null;
-  if (act === 'retry') newSession(session.missed);
+  if (act === 'retry') newSession(session.missed, session.deck);
   if (act === 'flip') session.flipped = true;
   if (act === 'known' || act === 'review') {
     const c = session.cards[session.index];
-    const progress = reverse ? state.knownReverse : state.known;
+    const progress = deck === 'kanji' ? (reverse ? state.kanjiKnownReverse : state.kanjiKnown)
+                                      : (reverse ? state.knownReverse : state.known);
     progress[c.char] = act === 'known';
     if (act === 'known')
       session.correct++;

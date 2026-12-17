@@ -61,6 +61,24 @@ export function toggleWritten(state, char) {
 // mais n'entrent pas dans les compteurs ni les paquets — règle data-model.md).
 export const learnedChars = state => Object.keys(state.kanjiLearned).filter(c => byChar.has(c));
 
+// --- Flashcards kanji (US3) : deux sens, limitées aux kanji appris ---
+// Même forme de carte que les kana ({char, r}) ; le sens est choisi côté UI (reverse).
+export function kanjiStudyCards(learned, group = 'Toutes', reverse = false) {
+  const set = new Set(learned);
+  const cards = inventory
+      .filter(k => set.has(k.char) && (group === 'Toutes' || k.lesson === group))
+      .map(k => ({char: k.char, r: [...k.reads, k.meaning].filter(Boolean).join(' · ')}));
+  if (!reverse) return cards;
+  // Même motif que les kana : une lecture peut correspondre à plusieurs caractères.
+  const byReading = new Map();
+  for (const card of cards) {
+    const key = card.r || '(sans lecture)';
+    const previous = byReading.get(key);
+    byReading.set(key, previous ? {...card, char: previous.char + '・' + card.char} : card);
+  }
+  return [...byReading.values()];
+}
+
 // --- Pratique du tracé (US2) : guide d'ordre des traits + canvas libre ---
 
 export const hasStrokes = char => Object.hasOwn(strokePaths, char);
