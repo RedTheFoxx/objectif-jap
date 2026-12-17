@@ -1,10 +1,12 @@
 import {months, topics, weeks} from './data.js';
+import {kanji} from './kanji-data.js';
 import {icon} from './icons.js';
 import {decks, shuffle, studyCards} from './kana.js';
 import {current, dateAt, doneWeek, due, fixed, fmt, items, lastWeek, milestones, pad, phase, planMove, range, rhythm, today, weekEnd, weekItems} from './model.js';
 
 const $ = s => document.querySelector(s), key = 'objectif-jap-v1';
-const empty = () => ({done: {}, moves: {}, notes: {}, known: {}, knownReverse: {}});
+const empty = () => ({done: {}, moves: {}, notes: {}, known: {}, knownReverse: {},
+                      kanjiLearned: {}, kanjiKnown: {}, kanjiKnownReverse: {}});
 const esc = v => String(v ?? '').replace(
     /[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;'}[c]));
 let state = empty(), storageOK = true;
@@ -488,7 +490,7 @@ document.addEventListener('click', e => {
   if (act === 'export') {
     const a = document.createElement('a'),
           url = URL.createObjectURL(
-              new Blob([JSON.stringify({version: 1, ...state}, null, 2)], {type: 'application/json'}));
+              new Blob([JSON.stringify({version: 2, ...state}, null, 2)], {type: 'application/json'}));
     a.href = url;
     a.download = 'objectif-jap-suivi.json';
     a.click();
@@ -502,7 +504,9 @@ document.addEventListener('click', e => {
     session = null;
     const saved = save();
     $('#dialog').close();
-    if (saved) toast('Suivi importé');
+    if (saved) toast(importOrphans
+        ? `Suivi importé — ${importOrphans} kanji appris ne sont plus dans l'inventaire et restent conservés.`
+        : 'Suivi importé');
   }
   if (act === 'tab') tab = arg;
   if (act === 'pm') programMode = arg;
@@ -540,15 +544,18 @@ document.addEventListener('click', e => {
     document.querySelector('[data-act="' + el.dataset.act + '"]')?.focus({preventScroll: true});
   }
 });
-let pendingRestore;
+let pendingRestore, importOrphans = 0;
 function validateBackup(data) {
-  if (data.version !== 1) throw Error();
+  // Les états localStorage ne portent pas de champ version : on les traite comme la v2 courante.
+  if (data.version !== undefined && data.version !== 1 && data.version !== 2) throw Error();
   const result = empty(), ids = new Set(items.map(t => t.id)),
         chars = new Set(Object.values(decks).flat().map(c => c.char)),
-        reverseChars = new Set(Object.keys(decks).flatMap(deck => studyCards(deck, 'Toutes', true).map(c => c.char)));
+        reverseChars = new Set(Object.keys(decks).flatMap(deck => studyCards(deck, 'Toutes', true).map(c => c.char))),
+        inventory = new Set(kanji.map(k => k.char));
+  importOrphans = 0;
   for (const field of Object.keys(result)) {
-    // Older backups only contain scores for the original direction.
-    if (field === 'knownReverse' && !Object.hasOwn(data, field)) continue;
+    // Older backups only contain scores for the original direction; v1 lacks kanji fields.
+    if ((field === 'knownReverse' || field.startsWith('kanji')) && !Object.hasOwn(data, field)) continue;
     const obj = data[field];
     if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw Error();
     for (const [k, v] of Object.entries(obj)) {
@@ -557,10 +564,21 @@ function validateBackup(data) {
           field === 'moves' ? task && k !== fixed && Number.isInteger(v) && v >= task.w && v <= 10000 :
           field === 'known' ? chars.has(k) && typeof v === 'boolean' :
           field === 'knownReverse' ? reverseChars.has(k) && typeof v === 'boolean' :
+          field === 'kanjiLearned' ? !!v && typeof v === 'object' && Number.isInteger(v.w) && v.w >= 1 &&
+              typeof v.date === 'string' && typeof v.written === 'boolean' :
+          (field === 'kanjiKnown' || field === 'kanjiKnownReverse') ?
+              Object.hasOwn(result.kanjiLearned, k) && typeof v === 'boolean' :
                               /^[1-9]\d{0,3}$/.test(k) && typeof v === 'string';
-      if (!valid) throw Error();
+      if (!valid) {
+        // Sanitisation : on purge silencieusement les résultats flashcards non appris,
+        // mais jamais les kanji appris (principe V : pas de perte silencieuse).
+        if (field === 'kanjiKnown' || field === 'kanjiKnownReverse') continue;
+        throw Error();
+      }
       result[field][k] = v;
     }
+    if (field === 'kanjiLearned')
+      importOrphans = Object.keys(result.kanjiLearned).filter(k => !inventory.has(k)).length;
   }
   return result;
 }
@@ -617,7 +635,7 @@ window.addEventListener('hashchange', route);
 window.addEventListener('storage', e => {
   if (e.key === key && e.newValue) {
     try {
-      state = validateBackup({version: 1, ...JSON.parse(e.newValue)});
+      state = validateBackup(JSON.parse(e.newValue));
       render();
     } catch {
     }
