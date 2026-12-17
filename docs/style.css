@@ -583,3 +583,10 @@ dialog .actions { justify-content: end; margin-top: 20px; }
   border-radius: var(--radius); cursor: crosshair;
 }
 .practicezone .brief { text-align: center; }
+
+/* --- Cibles mensuelles de kanji (US4) --- */
+.kanjitargets { padding: 4px 0 12px; }
+.kanjitargetrow { display: flex; align-items: center; gap: 12px; padding: 5px 0; }
+.kanjitargetrow > span { flex: 1; font-size: .92rem; }
+.kanjitargetrow progress { width: 140px; }
+.kanjitargetrow small { color: var(--muted); font-size: .8rem; min-width: 64px; text-align: right; }

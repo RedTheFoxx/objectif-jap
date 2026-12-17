@@ -1,4 +1,4 @@
-import {weeks} from './data.js';
+import {months, weeks} from './data.js';
 const DAY = 86400000, start = Date.UTC(2026, 10, 23);
 export const dateAt = (w, day = 0) => new Date(start + ((w - 1) * 7 + day) * DAY);
 export const weekEnd = w => dateAt(w, w === 58 ? 4 : 6);
@@ -12,6 +12,14 @@ export const phase = w => w <= 6 ? 'Pré-rentrée' :
     w <= 58                      ? 'Semestre 2' :
                                    'Prolongation';
 export const pad = n => String(n).padStart(2, '0');
+// Index de la ligne mensuelle correspondant à une semaine (0 = Pré-rentrée).
+export const monthOfWeek = w => w <= 6 ? 0 : w > weeks.length ? months.length : dateAt(w).getUTCMonth() + 1;
+// Avancement kanji : appris cumulés vs cibles mensuelles cumulées (data.js export months).
+export const kanjiProgress = s => months.map((row, i) => ({
+    label: row[0],
+    target: +row[2] || 0,
+    learned: Object.values(s.kanjiLearned).filter(e => monthOfWeek(e.w) <= i).length
+}));
 export const range = (w, year = true, month = 'long') => {
   const a = dateAt(w), b = weekEnd(w);
   const first = fmt(a, {day: 'numeric', ...(a.getUTCMonth() !== b.getUTCMonth() ? {month} : {})});

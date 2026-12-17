@@ -18,7 +18,10 @@ import {
   toggleLearned,
   toggleWritten
 } from './kanji.js';
-import {current, dateAt, doneWeek, due, fixed, fmt, items, lastWeek, milestones, pad, phase, planMove, range, rhythm, today, weekEnd, weekItems} from './model.js';
+import {
+  current, dateAt, doneWeek, due, fixed, fmt, items, kanjiProgress, lastWeek, milestones, monthOfWeek,
+  pad, phase, planMove, range, rhythm, today, weekEnd, weekItems
+} from './model.js';
 
 const $ = s => document.querySelector(s), key = 'objectif-jap-v1';
 const empty = () => ({done: {}, moves: {}, notes: {}, known: {}, knownReverse: {},
@@ -236,7 +239,7 @@ function dashboard() {
 }
 
 // The first target covers the full introductory period, including the two November weeks.
-const monthOf = n => n <= 6 ? 0 : n > weeks.length ? months.length : dateAt(n).getUTCMonth() + 1;
+const monthOf = monthOfWeek;
 const monthName = i => i === 0 ? 'Nov. – déc. 2026' : i === months.length ? 'Prolongation' :
     fmt(new Date(Date.UTC(2027, i - 1)), {month: 'long', year: 'numeric'}).replace(/^./, c => c.toUpperCase());
 const goals = [
@@ -399,7 +402,14 @@ function kanjiPage() {
       ['Toutes', ...lessons].map(l => '<option value="' + l + '"' + (l === kanjiLesson ? ' selected' : '') +
           '>' + (l === 'Toutes' ? 'Toutes' : lessonLabel(l)) + '</option>').join('') +
       '</select></label></div>' +
-      '<div id="kanjilist">' + kanjiList() + '</div></section>' + practicePanel();
+      '<div id="kanjilist">' + kanjiList() + '</div></section>' + targetsPanel() + practicePanel();
+}
+function targetsPanel() {
+  const rows = kanjiProgress(state);
+  return `<details class="kanjigroup"><summary><span>Cibles mensuelles de kanji</span><em>cumulées</em></summary>
+    <div class="kanjitargets">${rows.map(r => `<div class="kanjitargetrow"><span>${r.label}</span>
+      <progress aria-label="Kanji appris en ${r.label}" value="${Math.min(r.learned, r.target)}" max="${r.target || 1}"></progress>
+      <small>${r.learned} / ${r.target}</small></div>`).join('')}</div></details>`;
 }
 function cardsPage() {
   const kanjiDeck = deck === 'kanji',

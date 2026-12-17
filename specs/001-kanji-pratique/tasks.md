@@ -60,8 +60,8 @@
 **Goal**: paquet « Kanji (appris) » dans la vue Flashcards, deux sens, résultats persistés.
 **Independent test**: quickstart V3 (cartes limitées aux appris, deux sens, registre vide).
 
-- [ ] T016 [US3] Paquets kanji dans `docs/kanji.js` : construit les deux decks (caractère → lectures/sens ; lectures/sens → caractère) depuis `kanji-data.js` ∩ appris, filtre par leçon/semaine, réutilise `shuffle` de `docs/kana.js` (cf. research.md R5)
-- [ ] T017 [US3] Étendre la vue « Flashcards » de `docs/app.js` : troisième paquet « Kanji (appris) », sélection du sens, progression par sens (`kanjiKnown`/`kanjiKnownReverse` — data-model.md · KanjiFlashcard), message d'invitation si registre vide, compteur connu/total comme les kana
+- [X] T016 [US3] Paquets kanji dans `docs/kanji.js` : construit les deux decks (caractère → lectures/sens ; lectures/sens → caractère) depuis `kanji-data.js` ∩ appris, filtre par leçon/semaine, réutilise `shuffle` de `docs/kana.js` (cf. research.md R5)
+- [X] T017 [US3] Étendre la vue « Flashcards » de `docs/app.js` : troisième paquet « Kanji (appris) », sélection du sens, progression par sens (`kanjiKnown`/`kanjiKnownReverse` — data-model.md · KanjiFlashcard), message d'invitation si registre vide, compteur connu/total comme les kana
 - [ ] T018 [US3] Valider le scénario V3 de [quickstart.md](./quickstart.md) (deux sens, persistance des résultats, registre vide)
 
 **Checkpoint**: US3 fonctionnelle ; révision kanji complète.
@@ -71,7 +71,7 @@
 **Goal**: compteur appris vs cible cumulée du programme, sans cible codée en dur.
 **Independent test**: quickstart V4 (compteur exact, grep anti-cible-en-dur).
 
-- [ ] T019 [US4] Aides de progression dans `docs/model.js` : compte des appris vs cibles mensuelles cumulées issues de `data.js` export `months` (research.md R6) ; affichage dans la vue « Kanji » de `docs/app.js`
+- [X] T019 [US4] Aides de progression dans `docs/model.js` : compte des appris vs cibles mensuelles cumulées issues de `data.js` export `months` (research.md R6) ; affichage dans la vue « Kanji » de `docs/app.js`
 - [ ] T020 [US4] Valider le scénario V4 de [quickstart.md](./quickstart.md) (compteur exact, aucune cible kanji codée en dur dans `docs/*.js`)
 
 **Checkpoint**: feature complète fonctionnellement.
