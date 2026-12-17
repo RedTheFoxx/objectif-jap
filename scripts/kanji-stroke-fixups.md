@@ -29,3 +29,15 @@ Une ligne par correctif, dans une liste markdown :
 
 _Aucun correctif pour l'instant. La vérification visuelle des ~350 caractères
 (quickstart, scénario V2) alimentera cette liste au fil de l'apprentissage._
+
+## Lacunes connues (absence de données de traits)
+
+Les 33 caractères suivants sont des formes japonais (shinjitai/kunei) absentes de
+`hanzi-writer-data@2.0.1` (source sino-chinoise). L'app dégrade proprement
+côté tracé (caractère texte + damier vide, edge case prévu par la spec) ; le
+registre et les flashcards restent pleinement fonctionnels pour eux.
+
+気 帰 毎 読 売 働 悪 乗 広 楽 転 歳 発 歩 図 験 姉 様 両 対 絶 続 経 遅 説 駅 黒 顔 変 査 営 済 軽
+
+(Si une source japonaise permissive est identifiée plus tard, ces caractères
+pourraient y être ajoutés sans changer le format de `docs/kanji-strokes.js`.)
