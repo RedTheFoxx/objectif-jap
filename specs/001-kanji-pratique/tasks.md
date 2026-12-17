@@ -78,8 +78,8 @@
 
 ## Phase 7: Polish & Cross-Cutting
 
-- [ ] T021 [P] Mettre à jour `README.md` : section « Développement » (rôle de `scripts/strokes.py`, cache, correctifs de traits), mention de la licence Arphic dans `docs/assets`, description de la vue Kanji et du paquet flashcards
-- [ ] T022 Incrémenter `docs/sw.js` : `cacheName` → `objectif-jap-shell-v8` et compléter la liste `files` (`./kanji.js`, `./kanji-data.js`, `./kanji-strokes.js` + morceaux éventuels) — À FAIRE EN DERNIER, une fois tous les fichiers présents (sinon `addAll` échoue à l'install)
+- [X] T021 [P] Mettre à jour `README.md` : section « Développement » (rôle de `scripts/strokes.py`, cache, correctifs de traits), mention de la licence Arphic dans `docs/assets`, description de la vue Kanji et du paquet flashcards
+- [X] T022 Incrémenter `docs/sw.js` : `cacheName` → `objectif-jap-shell-v8` et compléter la liste `files` (`./kanji.js`, `./kanji-data.js`, `./kanji-strokes.js` + morceaux éventuels) — À FAIRE EN DERNIER, une fois tous les fichiers présents (sinon `addAll` échoue à l'install)
 - [ ] T023 Valider les scénarios V5–V7 de [quickstart.md](./quickstart.md) (aller-retour export/import v1↔v2, hors connexion, Android PWA, régressions des vues existantes), puis commit/push et vérification post-déploiement du site en ligne (AGENTS.md)
 
 **Checkpoint**: feature livrée, déployée et vérifiée en ligne.
