@@ -27,6 +27,7 @@
   --primary-foreground: #281918;
   --tint: #362725;
   --tint-border: #64423b;
+  --ring: #ff917a;
   --hero-base: #20252a;
   --radius: 5px;
   --serif: "Source Serif", Georgia, serif;
@@ -52,6 +53,7 @@
   --primary-foreground: #fff;
   --tint: #faede7;
   --tint-border: #e8c2b7;
+  --ring: #b3422e;
   --hero-base: #f2e8d8;
 }
 * { box-sizing: border-box; }
@@ -518,4 +520,42 @@ dialog .actions { justify-content: end; margin-top: 20px; }
   .weekchoice { font-size: .79rem; }
   .cardart { right: 1%; transform: translateY(-50%) scale(.74) rotate(12deg); }
   .tabs { gap: 14px; }
+}
+
+/* --- Vue Kanji (registre) --- */
+.kanjipanel { padding: 23px; margin-bottom: 18px; }
+.kanjipanel .toolrow { margin-bottom: 6px; }
+.kanjipanel .filter input { min-width: 0; flex: 1; }
+.kanjigroup { border-top: 1px solid var(--border); }
+.kanjigroup > summary {
+  display: flex; align-items: center; gap: 8px; list-style: none; padding: 13px 0; font-weight: 560;
+}
+.kanjigroup > summary::-webkit-details-marker { display: none; }
+.kanjigroup > summary::after {
+  content: ""; width: 7px; height: 7px; margin: 0 4px 4px 0; flex-shrink: 0;
+  border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+.kanjigroup[open] > summary::after { transform: rotate(225deg); margin-bottom: -3px; }
+.kanjigroup > summary em { margin-left: auto; font-size: .84rem; font-style: normal; color: var(--muted); }
+.kanjigrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2px 18px; padding-bottom: 10px; }
+.kanjirow {
+  display: flex; align-items: center; gap: 12px; padding: 7px 6px; border-radius: var(--radius); min-width: 0;
+}
+.kanjirow.learned { background: var(--tint); }
+.kanjirow:hover { background: var(--secondary); }
+.kanjirow.learned:hover { background: var(--tint); }
+.kanjistatus {
+  width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center;
+  border: 1.5px solid var(--control); background: var(--background); color: transparent;
+}
+.kanjistatus:hover { border-color: var(--brand); }
+.kanjistatus.on { background: var(--primary); border-color: var(--brand); color: var(--primary-foreground); }
+.kanjistatus:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.kanjiglyph { font-size: 1.7rem; font-weight: 500; line-height: 1; min-width: 1.6em; text-align: center; }
+.kanjimeta { display: grid; gap: 1px; line-height: 1.35; min-width: 0; }
+.kanjimeta > span { font-size: .92rem; overflow-wrap: anywhere; }
+.kanjimeta small { color: var(--muted); font-size: .78rem; }
+.kanjirow.learned .kanjimeta > span { color: var(--foreground); }
+@media (max-width: 450px) {
+  .kanjigrid { grid-template-columns: 1fr; }
 }

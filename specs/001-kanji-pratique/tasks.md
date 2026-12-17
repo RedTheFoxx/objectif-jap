@@ -35,9 +35,9 @@
 **Goal**: marquer/démarquer des kanji de l'inventaire curé, avec persistance et compteur.
 **Independent test**: quickstart V1 (marquage, doublon impossible par clé, persistance après rechargement).
 
-- [ ] T007 [US1] Créer `docs/kanji.js` : construit la liste de l'inventaire depuis `kanji-data.js` (groupement par `KanjiCandidat.lesson`, filtre texte), expose les aides de registre (ensemble des appris, marquage/démarquage normalisés `{w, date, written}` — data-model.md · KanjiAppris)
-- [ ] T008 [US1] Ajouter la vue « Kanji » dans `docs/app.js` : entrée `views`, navigation, panneau registre (liste filtrable, bascule appris/non-appris avec date+semaine auto, compteur « X appris », état vide explicite en français) ; actions `data-act` préfixées `kanji:`
-- [ ] T009 [US1] Styles du registre dans `docs/style.css` (liste, filtres, badge appris, responsive mobile)
+- [X] T007 [US1] Créer `docs/kanji.js` : construit la liste de l'inventaire depuis `kanji-data.js` (groupement par `KanjiCandidat.lesson`, filtre texte), expose les aides de registre (ensemble des appris, marquage/démarquage normalisés `{w, date, written}` — data-model.md · KanjiAppris)
+- [X] T008 [US1] Ajouter la vue « Kanji » dans `docs/app.js` : entrée `views`, navigation, panneau registre (liste filtrable, bascule appris/non-appris avec date+semaine auto, compteur « X appris », état vide explicite en français) ; actions `data-act` préfixées `kanji:`
+- [X] T009 [US1] Styles du registre dans `docs/style.css` (liste, filtres, badge appris, responsive mobile)
 - [ ] T010 [US1] Valider le scénario V1 de [quickstart.md](./quickstart.md) (marquage, absence de doublon, persistance hors connexion)
 
 **Checkpoint**: US1 fonctionne seule — MVP candidate.

@@ -2,6 +2,16 @@ import {months, topics, weeks} from './data.js';
 import {kanji} from './kanji-data.js';
 import {icon} from './icons.js';
 import {decks, shuffle, studyCards} from './kana.js';
+import {
+  filterInventory,
+  groupByLesson,
+  isLearned,
+  learnedChars,
+  lessons,
+  lessonLabel,
+  toggleLearned,
+  toggleWritten
+} from './kanji.js';
 import {current, dateAt, doneWeek, due, fixed, fmt, items, lastWeek, milestones, pad, phase, planMove, range, rhythm, today, weekEnd, weekItems} from './model.js';
 
 const $ = s => document.querySelector(s), key = 'objectif-jap-v1';
@@ -31,10 +41,12 @@ const views = {
   programme: ['Programme', 'book'],
   jalons: ['Échéances', 'flag'],
   cartes: ['Flashcards', 'cards'],
+  kanji: ['Kanji', 'pen'],
   notes: ['Notes', 'notes']
 };
 let w = Math.min(current, lastWeek(state)), view, tab = 'objectifs', programMonth,
-    programMode = 'semaines', deck = 'hiragana', group = 'Base', reverse = false, session = null;
+    programMode = 'semaines', deck = 'hiragana', group = 'Base', reverse = false, session = null,
+    kanjiQuery = '', kanjiLesson = 'Toutes';
 const navLink = id => '<a href="#' + id + '" data-nav="' + id + '">' + icon(views[id][1]) + '<span>' +
     views[id][0] + '</span></a>';
 $('#nav').innerHTML = Object.keys(views).map(navLink).join('');
@@ -323,6 +335,38 @@ function notesPage() {
       button('export', 'Exporter le suivi') +
       '<label class="btn file">Importer une sauvegarde<input id="restore" type="file" accept=".json,application/json"></label></div></section>';
 }
+function kanjiRow(k) {
+  const e = state.kanjiLearned[k.char], learned = !!e;
+  return `<div class="kanjirow${learned ? ' learned' : ''}">
+    <button type="button" class="kanjistatus" data-act="kanji:toggle:${k.char}" aria-pressed="${learned}"
+        aria-label="${learned ? 'Marquer « ' + k.char + ' » comme non appris' : 'Marquer « ' + k.char + ' » comme appris'}">${learned ? icon('check', 14) : ''}</button>
+    <b class="kanjiglyph" lang="ja">${k.char}</b>
+    <span class="kanjimeta"><span>${esc(k.reads.join('、'))}${k.meaning ? ' · ' + esc(k.meaning) : ''}</span>
+    <small>${k.word ? esc(k.word) + ' · ' : ''}S${pad(k.week)}${learned ? ' · appris le ' + e.date : ''}</small></span>
+    ${learned ? button('kanji:written:' + k.char, e.written ? 'Écrit ✓' : 'Maîtrise écrite', 'textlink') : ''}
+  </div>`;
+}
+function kanjiList() {
+  const groups = groupByLesson(filterInventory(kanjiQuery, kanjiLesson));
+  if (!groups.length) return '<p class="empty">Aucun kanji ne correspond à ce filtre.</p>';
+  return groups.map(({lesson, entries}) => {
+    const done = entries.filter(k => isLearned(state, k.char)).length;
+    return `<details class="kanjigroup" id="kg-${lesson}">
+      <summary><span>${lessonLabel(lesson)}</span><em>${done}/${entries.length}</em></summary>
+      <div class="kanjigrid">${entries.map(kanjiRow).join('')}</div></details>`;
+  }).join('');
+}
+function kanjiPage() {
+  const done = learnedChars(state).length;
+  return heading('Kanji', 'Marque les kanji que tu apprends, confirme la maîtrise à l’écrit, puis pratique le tracé et révise en flashcards.') +
+      '<section class="panel kanjipanel">' + progress(done, kanji.length, ' kanji appris') +
+      '<div class="toolrow"><label class="filter">Filtrer<input id="kanjiquery" type="search" placeholder="Caractère, lecture, sens…" value="' + esc(kanjiQuery) + '"></label>' +
+      '<label class="filter">Leçon<select id="kanjilesson">' +
+      ['Toutes', ...lessons].map(l => '<option value="' + l + '"' + (l === kanjiLesson ? ' selected' : '') +
+          '>' + (l === 'Toutes' ? 'Toutes' : lessonLabel(l)) + '</option>').join('') +
+      '</select></label></div>' +
+      '<div id="kanjilist">' + kanjiList() + '</div></section>';
+}
 function cardsPage() {
   const opts = ['Base', 'Variantes', 'Combinaisons', 'Toutes'],
         full = studyCards(deck, group, reverse);
@@ -379,7 +423,8 @@ function render() {
       a.removeAttribute('aria-current');
   });
   $('#main').innerHTML =
-      ({semaine: dashboard, programme, jalons: eventsPage, cartes: cardsPage, notes: notesPage})[view]();
+      ({semaine: dashboard, programme, jalons: eventsPage, cartes: cardsPage, kanji: kanjiPage,
+    notes: notesPage})[view]();
   document.querySelectorAll('.tabs button, .seg button, .months button').forEach(el =>
       el.setAttribute('aria-pressed', String(el.classList.contains('active'))));
 }
@@ -454,7 +499,7 @@ document.addEventListener('keydown', e => {
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (!el) return;
-  const [act, arg] = el.dataset.act.split(':');
+  const [act, ...rest] = el.dataset.act.split(':'), arg = rest.join(':');
   if (act === 'close') {
     $('#dialog').close();
     return;
@@ -485,6 +530,23 @@ document.addEventListener('click', e => {
   if (act === 'readnote') {
     changeWeek(+arg);
     window.scrollTo({top: 0});
+    return;
+  }
+  if (act === 'kanji') {
+    const [sub, char] = arg.split(':');
+    if (sub === 'toggle') {
+      const added = toggleLearned(state, char, current);
+      const saved = save();
+      refreshTasks();
+      document.querySelector('[data-act="kanji:toggle:' + char + '"]')?.focus({preventScroll: true});
+      if (saved && added) toast('「' + char + '」 appris — S' + pad(current));
+    } else if (sub === 'written') {
+      const written = toggleWritten(state, char);
+      save();
+      refreshTasks();
+      document.querySelector('[data-act="kanji:written:' + char + '"]')?.focus({preventScroll: true});
+      if (written) toast('Maîtrise à l’écrit confirmée pour 「' + char + '」');
+    }
     return;
   }
   if (act === 'export') {
@@ -601,6 +663,11 @@ document.addEventListener('change', async e => {
     group = el.value;
     render();
   }
+  if (el.id === 'kanjilesson') {
+    kanjiLesson = el.value;
+    render();
+    $('#kanjilesson').focus({preventScroll: true});
+  }
   if (el.id === 'direction') {
     reverse = el.value === 'reverse';
     render();
@@ -620,6 +687,11 @@ document.addEventListener('change', async e => {
   }
 });
 document.addEventListener('input', e => {
+  if (e.target.id === 'kanjiquery') {
+    kanjiQuery = e.target.value;
+    $('#kanjilist').innerHTML = kanjiList();
+    return;
+  }
   if (e.target.id === 'notetext') {
     state.notes[w] = e.target.value;
     const ok = save();
