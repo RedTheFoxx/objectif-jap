@@ -22,6 +22,48 @@ assert len(weeks) == 58 and len(months) == 13
     + ";\nexport const topics = " + json.dumps(topics, ensure_ascii=False, indent=2)
     + ";\nexport const months = " + json.dumps(months, ensure_ascii=False, indent=2) + ";\n")
 
+# --- Table « Inventaire des kanji » de programme.md (contrats/programme-kanji.md) ---
+KANJI_HEADER = ["Kanji", "Lectures", "Sens", "Mot", "Leçon Genki", "Semaine"]
+LESSON_RE = re.compile(r"^L\d{1,2}$|^Compl\.$")
+kanji = []
+seen_chars = set()
+in_section = header_seen = False
+for line in source.splitlines():
+    if line.startswith("## "):
+        in_section = "Inventaire des kanji" in line
+        header_seen = False
+        continue
+    if not in_section or not line.startswith("|"):
+        continue
+    cells = [s.strip() for s in line.strip("|").split("|")]
+    assert len(cells) == 6, f"table kanji : ligne à {len(cells)} cellules, 6 attendu : {line}"
+    if not header_seen:
+        assert cells == KANJI_HEADER, f"en-tête de la table kanji inattendu : {cells}"
+        header_seen = True
+        continue
+    if set(cells[0]) <= set("-: "):
+        continue  # ligne de séparation
+    char, reads, meaning, word, lesson, week = cells
+    assert char and len(char) == 1 and "\u4e00" <= char <= "\u9fff", f"caractère non CJK unifié : {char!r}"
+    assert char not in seen_chars, f"doublon de caractère : {char}"
+    seen_chars.add(char)
+    assert LESSON_RE.match(lesson), f"leçon invalide : {lesson!r}"
+    assert re.fullmatch(r"\d+", week) and 1 <= int(week) <= 58, f"semaine invalide : {week!r}"
+    kanji.append({
+        "char": char,
+        "reads": [r for r in re.split(r"[、/]", reads) if r.strip()],
+        "meaning": meaning,
+        "word": word,
+        "lesson": lesson,
+        "week": int(week),
+    })
+assert header_seen, "section « Inventaire des kanji » absente ou sans table"
+assert len(kanji) >= 300, f"inventaire trop court : {len(kanji)} kanji (seuil 300)"
+kanji.sort(key=lambda k: (k["week"], k["char"]))
+(root / "docs/kanji-data.js").write_text("export const kanji = "
+    + json.dumps(kanji, ensure_ascii=False, indent=1) + ";\n")
+print(f"kanji-data.js : {len(kanji)} kanji")
+
 def inline(s):
     s = escape(s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
