@@ -559,3 +559,27 @@ dialog .actions { justify-content: end; margin-top: 20px; }
 @media (max-width: 450px) {
   .kanjigrid { grid-template-columns: 1fr; }
 }
+
+/* --- Pratique du tracé (US2) --- */
+.practicezone { padding: 23px; margin-bottom: 18px; }
+.practice-tabs { margin-top: 4px; }
+.guide { display: block; margin: 18px auto 6px; width: min(92vw, 340px); aspect-ratio: 1; }
+.guide-grid line, .guide-grid rect { stroke: var(--border); stroke-width: 3; fill: none; }
+.guide-grid line { stroke-dasharray: 16 16; }
+.guide > path {
+  fill: transparent; stroke: var(--brand); stroke-width: 6;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: strokein .5s ease forwards;
+}
+.guide.paused > path { animation-play-state: paused; }
+@keyframes strokein {
+  0% { stroke-dashoffset: 1; fill: transparent; }
+  70% { stroke-dashoffset: 0; fill: transparent; }
+  100% { stroke-dashoffset: 0; fill: color-mix(in srgb, var(--brand) 24%, transparent); }
+}
+#kanjitrace {
+  display: block; margin: 18px auto 6px; width: min(92vw, 340px); aspect-ratio: 1;
+  touch-action: none; background: var(--secondary); border: 1px solid var(--border);
+  border-radius: var(--radius); cursor: crosshair;
+}
+.practicezone .brief { text-align: center; }

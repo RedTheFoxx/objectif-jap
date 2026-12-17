@@ -3,8 +3,13 @@ import {kanji} from './kanji-data.js';
 import {icon} from './icons.js';
 import {decks, shuffle, studyCards} from './kana.js';
 import {
+  bindTracing,
+  byChar,
+  drawPracticeGrid,
   filterInventory,
   groupByLesson,
+  guideSvg,
+  hasStrokes,
   isLearned,
   learnedChars,
   lessons,
@@ -46,7 +51,8 @@ const views = {
 };
 let w = Math.min(current, lastWeek(state)), view, tab = 'objectifs', programMonth,
     programMode = 'semaines', deck = 'hiragana', group = 'Base', reverse = false, session = null,
-    kanjiQuery = '', kanjiLesson = 'Toutes';
+    kanjiQuery = '', kanjiLesson = 'Toutes', practiceChar = '', practiceMode = 'guide',
+    traceErase = false, guidePaused = false;
 const navLink = id => '<a href="#' + id + '" data-nav="' + id + '">' + icon(views[id][1]) + '<span>' +
     views[id][0] + '</span></a>';
 $('#nav').innerHTML = Object.keys(views).map(navLink).join('');
@@ -356,6 +362,33 @@ function kanjiList() {
       <div class="kanjigrid">${entries.map(kanjiRow).join('')}</div></details>`;
   }).join('');
 }
+function practicePanel() {
+  const learned = learnedChars(state);
+  if (!learned.length)
+    return '<section class="panel kanjipanel"><h2>Pratique du tracé</h2><p>Aucun kanji appris pour l’instant : marque des kanji dans le registre pour pratiquer leur tracé et leur ordre des traits.</p></section>';
+  if (!practiceChar || !isLearned(state, practiceChar)) practiceChar = learned[0];
+  const has = hasStrokes(practiceChar);
+  return `<section class="panel kanjipanel practicezone">
+    <div class="panelhead"><h2>Pratique du tracé</h2>
+      <label class="filter">Kanji appris <select id="kanjipract">${learned.map(c =>
+          `<option value="${c}"${c === practiceChar ? ' selected' : ''}>${c}${byRead(c)}</option>`).join('')}</select></label>
+    </div>
+    <div class="tabs practice-tabs">${button('kanji:mode:guide', 'Guide des traits', practiceMode === 'guide' ? 'active' : '')}
+      ${button('kanji:mode:trace', 'Tracé libre', practiceMode === 'trace' ? 'active' : '')}</div>
+    ${practiceMode === 'guide' ? `
+      <div id="guidebox">${guideSvg(practiceChar)}</div>
+      ${has ? `<p class="brief">Ordre des traits japonais — un contour par trait, dans l’ordre d’écriture.</p>
+      <div class="actions">${button('kanji:guide:pause', guidePaused ? 'Lecture' : 'Pause')}${button('kanji:guide:replay', 'Rejouer')}</div>`
+           : '<p class="brief">Pas de données de traits pour ce caractère : le damier vide reste disponible en « Tracé libre ».</p>'}`
+    : `<canvas id="kanjitrace" width="512" height="512" aria-label="Damier de pratique pour ${practiceChar}"></canvas>
+      <div class="actions">${button('kanji:trace:eraser', traceErase ? 'Gomme ✓' : 'Gomme')}${button('kanji:trace:clear', 'Tout effacer')}</div>
+      <p class="brief">Dessine ${'<b lang="ja">' + practiceChar + '</b>'} au doigt ou à la souris ; le damier se réinitialise au changement de kanji.</p>`}
+  </section>`;
+}
+const byRead = c => {
+  const k = byChar.get(c);
+  return k && k.reads.length ? ' · ' + k.reads.join('、') : '';
+};
 function kanjiPage() {
   const done = learnedChars(state).length;
   return heading('Kanji', 'Marque les kanji que tu apprends, confirme la maîtrise à l’écrit, puis pratique le tracé et révise en flashcards.') +
@@ -365,7 +398,7 @@ function kanjiPage() {
       ['Toutes', ...lessons].map(l => '<option value="' + l + '"' + (l === kanjiLesson ? ' selected' : '') +
           '>' + (l === 'Toutes' ? 'Toutes' : lessonLabel(l)) + '</option>').join('') +
       '</select></label></div>' +
-      '<div id="kanjilist">' + kanjiList() + '</div></section>';
+      '<div id="kanjilist">' + kanjiList() + '</div></section>' + practicePanel();
 }
 function cardsPage() {
   const opts = ['Base', 'Variantes', 'Combinaisons', 'Toutes'],
@@ -415,6 +448,7 @@ function cardsPage() {
       button('start', 'Commencer la révision', 'btn primary') + '</section>';
 }
 function render() {
+  const traceKeep = $('#kanjitrace') ? $('#kanjitrace').toDataURL() : null;
   document.title = views[view][0] + ' · Objectif Jap';
   document.querySelectorAll('[data-nav]').forEach(a => {
     if (a.dataset.nav === view)
@@ -427,6 +461,16 @@ function render() {
     notes: notesPage})[view]();
   document.querySelectorAll('.tabs button, .seg button, .months button').forEach(el =>
       el.setAttribute('aria-pressed', String(el.classList.contains('active'))));
+  if (view === 'kanji' && practiceMode === 'trace') {
+    const canvas = $('#kanjitrace');
+    drawPracticeGrid(canvas);
+    bindTracing(canvas, {erase: () => traceErase});
+    if (traceKeep) {
+      const img = new Image();
+      img.onload = () => canvas.getContext('2d').drawImage(img, 0, 0);
+      img.src = traceKeep;
+    }
+  }
 }
 function route() {
   const [page, week] = location.hash.slice(1).split('/');
@@ -546,6 +590,27 @@ document.addEventListener('click', e => {
       refreshTasks();
       document.querySelector('[data-act="kanji:written:' + char + '"]')?.focus({preventScroll: true});
       if (written) toast('Maîtrise à l’écrit confirmée pour 「' + char + '」');
+    } else if (sub === 'mode') {
+      practiceMode = char;
+      guidePaused = false;
+      render();
+    } else if (sub === 'guide') {
+      if (char === 'pause') {
+        guidePaused = !guidePaused;
+        document.querySelector('.guide')?.classList.toggle('paused', guidePaused);
+        el.textContent = guidePaused ? 'Lecture' : 'Pause';
+      } else if (char === 'replay') {
+        guidePaused = false;
+        $('#guidebox').innerHTML = guideSvg(practiceChar);
+      }
+    } else if (sub === 'trace') {
+      if (char === 'clear') {
+        drawPracticeGrid($('#kanjitrace'));
+      } else if (char === 'eraser') {
+        traceErase = !traceErase;
+        el.textContent = traceErase ? 'Gomme ✓' : 'Gomme';
+        el.classList.toggle('primary', traceErase);
+      }
     }
     return;
   }
@@ -667,6 +732,11 @@ document.addEventListener('change', async e => {
     kanjiLesson = el.value;
     render();
     $('#kanjilesson').focus({preventScroll: true});
+  }
+  if (el.id === 'kanjipract') {
+    practiceChar = el.value;
+    guidePaused = false;
+    render();
   }
   if (el.id === 'direction') {
     reverse = el.value === 'reverse';

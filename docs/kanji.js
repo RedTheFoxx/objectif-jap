@@ -1,4 +1,5 @@
 import {kanji} from './kanji-data.js';
+import {strokes as strokePaths} from './kanji-strokes.js';
 
 // --- Registre (US1) : aides purs dérivés de l'inventaire généré + état utilisateur ---
 
@@ -59,3 +60,85 @@ export function toggleWritten(state, char) {
 // Caractères appris présents dans l'inventaire curé (les orphelins sont conservés
 // mais n'entrent pas dans les compteurs ni les paquets — règle data-model.md).
 export const learnedChars = state => Object.keys(state.kanjiLearned).filter(c => byChar.has(c));
+
+// --- Pratique du tracé (US2) : guide d'ordre des traits + canvas libre ---
+
+export const hasStrokes = char => Object.hasOwn(strokePaths, char);
+
+const gridMarkup =
+    '<g class="guide-grid"><line x1="512" y1="0" x2="512" y2="1024"/>' +
+    '<line x1="0" y1="512" x2="1024" y2="512"/>' +
+    '<line x1="0" y1="0" x2="1024" y2="1024"/><line x1="1024" y1="0" x2="0" y2="1024"/>' +
+    '<rect x="0" y="0" width="1024" height="1024"/></g>';
+
+// Guide d'ordre des traits : un contour SVG par trait, ordre d'écriture,
+// révélés séquentiellement par CSS (animation-delay inline). Dégradation propre :
+// contour vide (damier seul) si le caractère est absent de kanji-strokes.js.
+export function guideSvg(char) {
+  const paths = strokePaths[char] || [];
+  return `<svg class="guide" viewBox="-40 -40 1104 1104" role="img" aria-label="Ordre des traits de ${char}">` +
+      gridMarkup +
+      paths.map((d, i) => `<path d="${d}" pathLength="1" style="animation-delay:${(i * .5).toFixed(2)}s"/>`).join('') +
+      '</svg>';
+}
+
+const cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+// Damier 田 + tracé libre au canvas (Pointer Events : tactile et souris).
+export function drawPracticeGrid(canvas) {
+  const ctx = canvas.getContext('2d'), s = canvas.width;
+  ctx.clearRect(0, 0, s, s);
+  ctx.save();
+  ctx.strokeStyle = cssVar('--border') || '#555';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([14, 14]);
+  ctx.beginPath();
+  ctx.moveTo(s / 2, 0); ctx.lineTo(s / 2, s);
+  ctx.moveTo(0, s / 2); ctx.lineTo(s, s / 2);
+  ctx.moveTo(0, 0); ctx.lineTo(s, s);
+  ctx.moveTo(s, 0); ctx.lineTo(0, s);
+  ctx.stroke();
+  ctx.restore();
+}
+
+export function bindTracing(canvas, opts) {
+  if (canvas.dataset.bound) return;
+  canvas.dataset.bound = '1';
+  const ctx = canvas.getContext('2d');
+  ctx.lineCap = ctx.lineJoin = 'round';
+  const ink = cssVar('--foreground') || '#000';
+  let drawing = false;
+  const pos = e => {
+    const r = canvas.getBoundingClientRect();
+    return [(e.clientX - r.left) / r.width * canvas.width, (e.clientY - r.top) / r.height * canvas.width];
+  };
+  canvas.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    drawing = true;
+    canvas.setPointerCapture(e.pointerId);
+    const [x, y] = pos(e);
+    ctx.save();
+    ctx.globalCompositeOperation = opts.erase() ? 'destination-out' : 'source-over';
+    ctx.strokeStyle = ctx.fillStyle = ink;
+    ctx.beginPath();
+    ctx.arc(x, y, opts.erase() ? 26 : 9, 0, 7);
+    ctx.fill();
+    ctx.restore();
+    e.preventDefault();
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!drawing) return;
+    const [x, y] = pos(e);
+    ctx.save();
+    ctx.globalCompositeOperation = opts.erase() ? 'destination-out' : 'source-over';
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = opts.erase() ? 52 : 18;
+    ctx.lineTo(x, y);
+    ctx.stroke();
+    ctx.restore();
+    e.preventDefault();
+  });
+  const stop = () => { drawing = false; };
+  canvas.addEventListener('pointerup', stop);
+  canvas.addEventListener('pointercancel', stop);
+}

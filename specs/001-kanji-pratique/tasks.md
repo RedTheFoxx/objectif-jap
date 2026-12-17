@@ -47,10 +47,10 @@
 **Goal**: guide d'ordre des traits animé + tracé libre au damier, hors connexion, tactile et souris.
 **Independent test**: quickstart V2 (animation, tracé Point Events, changement de kanji, dégradation propre).
 
-- [ ] T011 [US2] Tracé libre dans `docs/kanji.js` : canvas + Pointer Events (tactif/souris), damier 田 + guidelines, gomme/réinitialisation, réinit au changement de kanji (scénario US2-2 de la spec)
-- [ ] T012 [US2] Guide d'ordre des traits dans `docs/kanji.js` : affichage séquentiel des contours de `docs/kanji-strokes.js` (un contour par trait, ordre d'écriture), lecture/pause/rejeu ; dégradation propre (caractère texte + damier vide) si le caractère est absent des traits (edge case spec)
-- [ ] T013 [US2] Intégrer la pratique dans la vue « Kanji » de `docs/app.js` : sélecteur de kanji appris, bascule guide/tracé, zone de pratique
-- [ ] T014 [US2] Styles de la pratique dans `docs/style.css` (damier, canvas tactile `touch-action: none`, contrôles du guide)
+- [X] T011 [US2] Tracé libre dans `docs/kanji.js` : canvas + Pointer Events (tactif/souris), damier 田 + guidelines, gomme/réinitialisation, réinit au changement de kanji (scénario US2-2 de la spec)
+- [X] T012 [US2] Guide d'ordre des traits dans `docs/kanji.js` : affichage séquentiel des contours de `docs/kanji-strokes.js` (un contour par trait, ordre d'écriture), lecture/pause/rejeu ; dégradation propre (caractère texte + damier vide) si le caractère est absent des traits (edge case spec)
+- [X] T013 [US2] Intégrer la pratique dans la vue « Kanji » de `docs/app.js` : sélecteur de kanji appris, bascule guide/tracé, zone de pratique
+- [X] T014 [US2] Styles de la pratique dans `docs/style.css` (damier, canvas tactile `touch-action: none`, contrôles du guide)
 - [ ] T015 [US2] Valider le scénario V2 de [quickstart.md](./quickstart.md) (animation hors connexion, tracé mobile, dégradation)
 
 **Checkpoint**: US2 ajoute de la valeur sans casser US1.
